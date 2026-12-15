@@ -1,73 +1,76 @@
-import Header from "@/components/Header";
-import { FaFileAlt, FaLinkedin, FaTelegramPlane } from "react-icons/fa";
+import MainLayout from "@/components/MainLayout";
+import { FaEnvelope, FaFileAlt, FaLinkedin } from "react-icons/fa";
+
+const links = [
+  {
+    label: "Download CV",
+    href: "/cv-muhammad-alfath-aditya.pdf",
+    icon: FaFileAlt,
+    download: true,
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/muhammadalfathaditya/",
+    icon: FaLinkedin,
+    download: false,
+  },
+];
+
+export const ContactSection: React.FC = () => {
+  return (
+    <section
+      id="contact"
+      className="scroll-mt-24 border-t border-line bg-ink"
+    >
+      <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+          03 / Contact
+        </p>
+        <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white max-w-2xl">
+          Let&apos;s work together
+        </h2>
+        <p className="mt-5 max-w-xl text-[#c7c7c7] leading-relaxed">
+          Terbuka untuk peran UI/UX Engineer, Product Designer, atau proyek
+          freelance. Kirim pesan lewat email atau hubungi lewat LinkedIn.
+        </p>
+
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <a
+            href="mailto:alfat.pololo@gmail.com"
+            className="inline-flex items-center gap-2 bg-accent text-black font-medium text-sm px-6 py-3.5 rounded-pill hover:bg-accent-dim transition-colors"
+          >
+            <FaEnvelope className="w-4 h-4" />
+            Send email
+          </a>
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              download={link.download || undefined}
+              className="inline-flex items-center gap-2 border border-line text-white text-sm px-6 py-3.5 rounded-pill hover:border-accent hover:text-accent transition-colors"
+            >
+              <link.icon className="w-4 h-4" />
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="mt-20 pt-6 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-muted">
+          <span>© 2026 M Alfath Aditya</span>
+          <span>UI/UX Engineer · Depok, Indonesia</span>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const Contact: React.FC = () => {
   return (
-    <>
-      <Header />
-      <section className="mx-auto px-4 py-16 bg-black h-screen w-full flex items-center justify-center">
-        <div className="max-w-6xl mx-auto flex flex-col items-center justify-center">
-
-          {/* Dua kotak di atas berjejer horizontal */}
-          <div className="flex justify-center gap-6 lg:gap-14 mb-14">
-            {/* Kotak pertama */}
-            <div className="group relative flex flex-col justify-center items-center bg-transparent p-4 lg:p-5 rounded-md shadow-md border-2 border-purple-800 w-[150px] h-[150px] lg:w-[180px] lg:h-[180px] transition-all duration-300 hover:bg-gray-950">
-              {/* Kotak kecil di luar sudut */}
-              <div className="absolute top-[-8px] left-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <div className="absolute top-[-8px] right-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <div className="absolute bottom-[-8px] left-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <div className="absolute bottom-[-8px] right-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <a
-                href="https://docs.google.com/document/d/1tao7E7E3Rw-GxrsJHXbNXcYT0mPm8sgg-ic2GdlAuVE/edit?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FaFileAlt className="text-gray-400 w-8 h-8 lg:w-10 lg:h-10 transition-all duration-300 group-hover:translate-y-[-5px]" />
-              </a>
-              <span className="absolute bottom-5 text-gray-400 text-sm font-semibold opacity-0 group-hover:opacity-100 group-hover:translate-y-[-5px] transition-all duration-300">
-                Download CV
-              </span>
-            </div>
-
-            {/* Kotak kedua */}
-            <div className="group relative flex flex-col justify-center items-center bg-transparent p-4 lg:p-5 rounded-md shadow-md border-2 border-purple-800 w-[150px] h-[150px] lg:w-[180px] lg:h-[180px] transition-all duration-300 hover:bg-gray-950">
-              <div className="absolute top-[-8px] left-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <div className="absolute top-[-8px] right-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <div className="absolute bottom-[-8px] left-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <div className="absolute bottom-[-8px] right-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-              <a
-                href="https://www.linkedin.com/in/muhammadalfathaditya/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FaLinkedin className="text-gray-400 w-8 h-8 lg:w-10 lg:h-10 transition-all duration-300 group-hover:translate-y-[-5px]" />
-              </a>
-              <span className="absolute bottom-5 text-gray-400 text-sm font-semibold opacity-0 group-hover:opacity-100 group-hover:translate-y-[-5px] transition-all duration-300">
-                LinkedIn
-              </span>
-            </div>
-          </div>
-
-          {/* Kotak ketiga di bawah, ditengah */}
-          <div className="group relative flex flex-col justify-center items-center bg-transparent p-4 lg:p-5 rounded-md shadow-md border-2 border-purple-800 w-[150px] h-[150px] lg:w-[180px] lg:h-[180px] transition-all duration-300 hover:bg-gray-950">
-            <div className="absolute top-[-8px] left-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-            <div className="absolute top-[-8px] right-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-            <div className="absolute bottom-[-8px] left-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-            <div className="absolute bottom-[-8px] right-[-8px] w-4 h-4 bg-white border-2 border-purple-800"></div>
-            <a
-              href="mailto:alfat.pololo@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <FaTelegramPlane className="text-gray-400 w-8 h-8 lg:w-10 lg:h-10 transition-all duration-300 group-hover:translate-y-[-5px]" />
-            </a>
-            <span className="absolute bottom-5 text-gray-400 text-sm font-semibold opacity-0 group-hover:opacity-100 group-hover:translate-y-[-5px] transition-all duration-300">
-              Send Email
-            </span>
-          </div>
-        </div>
-      </section>
-    </>
+    <MainLayout>
+      <ContactSection />
+    </MainLayout>
   );
 };
 

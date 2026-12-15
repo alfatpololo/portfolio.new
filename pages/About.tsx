@@ -1,74 +1,104 @@
-import { useEffect, useState } from "react";
-import Header from "@/components/Header";
+import MainLayout from "@/components/MainLayout";
 
-const About: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(false);
+const experience = [
+  {
+    company: "STT Nurul Fikri, Depok",
+    role: "UI Craft 2026 Speaker",
+    year: "2026",
+  },
+  {
+    company: "Wistkey, Hongkong",
+    role: "UI/UX Designer",
+    year: "2026",
+  },
+  {
+    company: "PT Technosoft Indo Prima",
+    role: "Product Designer",
+    year: "2025 - 2026",
+  },
+  {
+    company: "Freelancer",
+    role: "UI/UX Designer | Web Developer",
+    year: "2021 - Present",
+  },
+  {
+    company: "Clicknext. Co., Ltd",
+    role: "Intern Web Designer",
+    year: "2024",
+  },
+  {
+    company: "Mayar",
+    role: "Intern UI/UX Designer",
+    year: "2023",
+  },
+  {
+    company: "Mili",
+    role: "Graphic Designer",
+    year: "2021 - 2022",
+  },
+];
 
-  useEffect(() => {
-    setTimeout(() => setIsVisible(true), 100); // Delay untuk memicu animasi
-  }, []);
-
+export const AboutSection: React.FC = () => {
   return (
-    <>
-      <Header />
-      <section
-        className="mx-auto px-4 py-16 bg-black w-full pt-28"
-        id="about"
-      >
-        <div
-          className={`max-w-5xl mx-auto transition-all duration-700 transform ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
-            }`}
-        >
-          {/* Konten Teks */}
-          <h2 className="lg:text-[52px] text-[37px] font-medium text-white text-start">
-            M Alfath Aditya
-          </h2>
-          <h3 className="lg:text-[52px] text-[37px] font-medium mb-6 text-gray-400 text-start">
-            UI/UX Engineer
+    <section
+      id="about"
+      className="scroll-mt-24 border-t border-line bg-charcoal"
+    >
+      <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+          02 / About
+        </p>
+        <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
+          M Alfath Aditya
+        </h2>
+        <p className="mt-2 font-heading text-xl md:text-2xl text-muted">
+          UI/UX Engineer
+        </p>
+
+        <p className="mt-8 max-w-3xl text-base md:text-lg text-[#c7c7c7] leading-relaxed">
+          Detail-oriented UI/UX Engineer and Designer with extensive experience
+          in creating intuitive digital interfaces. Proven track record in
+          developing wireframes, high-fidelity prototypes, and responsive
+          websites using modern frameworks like React and Next.js. Skilled in
+          bridging the gap between design and technology to enhance user
+          satisfaction and business growth.
+        </p>
+
+        <div className="mt-14">
+          <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-muted mb-2">
+            Experience
           </h3>
-          <p className="text-white leading-relaxed lg:text-[36px] text-[24px] mb-6">
-            Detail-oriented UI/UX Engineer and Designer with extensive experience in creating intuitive digital interfaces. Proven track record in developing wireframes, high-fidelity prototypes, and responsive websites using modern frameworks like React and Next.js. Skilled in bridging the gap between design and technology to enhance user satisfaction and business growth.
-          </p>
-          <ul className="text-gray-400 leading-relaxed lg:text-[28px] space-y-6 text-start">
-            <li>
-              <span className="font-bold text-white block">STT Nurul Fikri, Depok</span>
-              <span className="text-gray-400 block">UI Craft 2026 Speaker</span>
-              <span className="text-gray-500 block">2026</span>
-            </li>
-            <li>
-              <span className="font-bold text-white block">Wistkey, Hongkong</span>
-              <span className="text-gray-400 block">UI/UX Designer</span>
-              <span className="text-gray-500 block">2026</span>
-            </li>
-            <li>
-              <span className="font-bold text-white block">PT Technosoft Indo Prima</span>
-              <span className="text-gray-400 block">Product Designer</span>
-              <span className="text-gray-500 block">2025 - 2026</span>
-            </li>
-            <li>
-              <span className="font-bold text-white block">Freelancer</span>
-              <span className="text-gray-400 block">UI/UX Designer | Web Developer</span>
-              <span className="text-gray-500 block">2021 - Present</span>
-            </li>
-            <li>
-              <span className="font-bold text-white block">Clicknext. Co., Ltd</span>
-              <span className="text-gray-400 block">Intern Web Designer</span>
-              <span className="text-gray-500 block">2024</span>
-            </li>
-            <li>
-              <span className="font-bold text-white block">Mayar</span>
-              <span className="text-gray-400 block">Intern UI/UX Designer</span>
-              <span className="text-gray-500 block">2023</span>
-            </li>
-            <li>
-              <span className="font-bold text-white block">Mili</span>
-              <span className="text-gray-400 block">Graphic Designer</span>
-              <span className="text-gray-500 block">2021 - 2022</span>
-            </li>
+          <ul>
+            {experience.map((item) => (
+              <li
+                key={`${item.company}-${item.year}`}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-t border-line py-5"
+              >
+                <div>
+                  <p className="font-heading text-base md:text-lg font-medium text-white">
+                    {item.company}
+                  </p>
+                  <p className="text-sm md:text-base text-muted mt-0.5">
+                    {item.role}
+                  </p>
+                </div>
+                <span className="text-sm text-muted whitespace-nowrap">
+                  {item.year}
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
+  );
+};
+
+const About: React.FC = () => {
+  return (
+    <MainLayout>
+      <AboutSection />
+    </MainLayout>
   );
 };
 
