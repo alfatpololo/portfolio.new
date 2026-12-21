@@ -22,8 +22,64 @@ h4 {
 }
 
 ::selection {
-  background-color: #4ade80;
-  color: #000000;
+  background-color: #a73ebc;
+  color: #ffffff;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Animasi reveal saat scroll (gaya Framer) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Aurora bergerak untuk latar hero */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+  animation: aurora-drift 12s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift {
+  0% {
+    transform: translate3d(-25%, -20%, 0) scale(0.9) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(20%, 15%, 0) scale(1.25) rotate(30deg);
+  }
+  66% {
+    transform: translate3d(-15%, 25%, 0) scale(1) rotate(-20deg);
+  }
+  100% {
+    transform: translate3d(25%, -15%, 0) scale(1.2) rotate(15deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob {
+    animation: none;
+  }
 }
 
 /* Grid halus untuk latar hero */

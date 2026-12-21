@@ -1,28 +1,108 @@
-import { FaArrowRight } from "react-icons/fa";
+import React, { useRef } from "react";
+import Reveal from "@/components/Reveal";
+
+const headline = "Product Designer";
+
+const pseudoRandom = (seed: number) => {
+  const x = Math.sin(seed * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
 
 const Hero = () => {
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  let letterIndex = 0;
+
+  const handleMove = (e: React.PointerEvent<HTMLHeadingElement>) => {
+    if (e.pointerType === "touch") return;
+    const radius = 110;
+    letterRefs.current.forEach((el, i) => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = cx - e.clientX;
+      const dy = cy - e.clientY;
+      const dist = Math.hypot(dx, dy);
+      if (dist >= radius) {
+        el.style.transform = "";
+        return;
+      }
+      const force = (1 - dist / radius) * 34;
+      const angle = Math.atan2(dy, dx);
+      const jitterX = (pseudoRandom(i + 1) - 0.5) * 40;
+      const jitterY = (pseudoRandom(i + 2) - 0.5) * 40;
+      const rotate = (pseudoRandom(i + 3) - 0.5) * 50;
+      el.style.transform = `translate(${Math.cos(angle) * force + jitterX}px, ${
+        Math.sin(angle) * force + jitterY
+      }px) rotate(${rotate}deg)`;
+    });
+  };
+
+  const handleLeave = () => {
+    letterRefs.current.forEach((el) => {
+      if (el) el.style.transform = "";
+    });
+  };
+
+  const renderLetters = (word: string) =>
+    word.split("").map((ch) => {
+      const i = letterIndex++;
+      return (
+        <span
+          key={i}
+          ref={(el) => {
+            letterRefs.current[i] = el;
+          }}
+          className="inline-block will-change-transform transition-transform duration-500 ease-out"
+        >
+          {ch}
+        </span>
+      );
+    });
+
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-ink text-white min-h-[92vh] flex items-center pt-32 pb-24"
+      className="relative overflow-hidden bg-ink text-white min-h-[60vh] md:min-h-[80vh] flex items-center pt-32 pb-12 md:pb-16"
     >
-      {/* Latar: grid halus + cahaya hijau lembut */}
+      {/* Latar: grid halus + aurora bergerak */}
       <div className="absolute inset-0 bg-grid opacity-70" aria-hidden="true" />
-      <div
-        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full blur-3xl pointer-events-none"
-        style={{
-          background:
-            "radial-gradient(closest-side, rgba(74,222,128,0.16), rgba(74,222,128,0))",
-        }}
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div
+          className="aurora-blob w-[80%] h-[90%] top-[-30%] left-[-15%] opacity-80"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(167,62,188,0.75), rgba(167,62,188,0))",
+            animationDuration: "11s",
+          }}
+        />
+        <div
+          className="aurora-blob w-[65%] h-[75%] top-[-20%] right-[-15%] opacity-70"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(87,140,255,0.6), rgba(87,140,255,0))",
+            animationDuration: "14s",
+            animationDelay: "-4s",
+            animationDirection: "alternate-reverse",
+          }}
+        />
+        <div
+          className="aurora-blob w-[60%] h-[65%] bottom-[-30%] left-[20%] opacity-70"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(214,60,180,0.6), rgba(214,60,180,0))",
+            animationDuration: "13s",
+            animationDelay: "-7s",
+          }}
+        />
+      </div>
       <div
         className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-ink to-transparent"
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-5xl mx-auto w-full px-6 animate-fade-up">
-        <div className="flex flex-wrap items-center gap-3 mb-8">
+      <div className="relative z-10 max-w-6xl mx-auto w-full px-6">
+        <Reveal className="flex flex-wrap items-center gap-3 mb-8">
           <span className="text-sm bg-surface border border-line text-white/90 px-4 py-1.5 rounded-pill">
             M Alfath Aditya
           </span>
@@ -33,36 +113,40 @@ const Hero = () => {
             </span>
             Available for roles
           </span>
-        </div>
+        </Reveal>
 
-        <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-semibold tracking-tight leading-[1.05] max-w-3xl">
-          UI/UX Engineer<span className="text-accent">.</span>
-          <span className="block text-muted font-medium text-2xl sm:text-3xl md:text-4xl mt-5 leading-snug">
-            Skilled in transforming designs into responsive and accessible code.
-          </span>
-        </h1>
-
-        <p className="mt-7 max-w-xl text-base md:text-lg text-[#c7c7c7] leading-relaxed">
-          Detail-oriented UI/UX Engineer and Designer with experience in
-          creating intuitive digital interfaces, wireframes, high-fidelity
-          prototypes, and responsive websites with React and Next.js.
-        </p>
-
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            href="#work"
-            className="inline-flex items-center gap-2 bg-accent text-black font-medium text-sm px-6 py-3.5 rounded-pill hover:bg-accent-dim transition-colors"
+        <Reveal delay={120}>
+          <h1
+            className="font-heading font-semibold tracking-tight leading-[1.02]"
+            onPointerMove={handleMove}
+            onPointerLeave={handleLeave}
           >
-            View my work
-            <FaArrowRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 border border-line text-white text-sm px-6 py-3.5 rounded-pill hover:border-accent hover:text-accent transition-colors"
-          >
-            Get in touch
-          </a>
-        </div>
+            <span className="block sm:whitespace-nowrap text-[clamp(3rem,17vw,5rem)] sm:text-[clamp(2.75rem,9.8vw,7rem)]">
+              {headline.split(" ").map((word, wi, words) => (
+                <React.Fragment key={word}>
+                  <span className="inline-block whitespace-nowrap">
+                    {renderLetters(word)}
+                  </span>
+                  {wi < words.length - 1 && <span> </span>}
+                </React.Fragment>
+              ))}
+              <span
+                ref={(el) => {
+                  letterRefs.current[letterIndex] = el;
+                }}
+                className="inline-block text-accent will-change-transform transition-transform duration-500 ease-out"
+              >
+                .
+              </span>
+            </span>
+            <span className="block sm:whitespace-nowrap mt-4 text-muted font-medium text-[clamp(0.75rem,2.08vw,1.74rem)] leading-tight">
+              <span className="text-accent font-semibold">
+                5+ years experience
+              </span>{" "}
+              designing products that solve real problems for users.
+            </span>
+          </h1>
+        </Reveal>
       </div>
     </section>
   );

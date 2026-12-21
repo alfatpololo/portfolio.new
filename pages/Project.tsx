@@ -1,92 +1,123 @@
-import React from "react";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
-
-interface Project {
-  id: number;
-  title: string;
-  tag: string;
-  description: string;
-  imgSrc: string;
-}
-
-const projects: Project[] = [
-  {
-    id: 1,
-    title: "MKASIR",
-    tag: "Landing Page · Mobile App",
-    description:
-      "Landing page aplikasi manajemen kasir MKASIR, lengkap dengan tautan Google Play dan App Store.",
-    imgSrc: "/mkasir landing page.png",
-  },
-  {
-    id: 2,
-    title: "Disiplinku",
-    tag: "SaaS Landing Page",
-    description:
-      "Landing page SaaS untuk manajemen presensi dan HR perusahaan, dengan tampilan dashboard dan mobile.",
-    imgSrc: "/disiplinku.png",
-  },
-  {
-    id: 3,
-    title: "Eldoria",
-    tag: "UI/UX Design",
-    description:
-      "Halaman promo game multi-platform RPG Eldoria: Legacy of the Ancients, dari hero sampai galeri.",
-    imgSrc: "/Eldoria.png",
-  },
-  {
-    id: 4,
-    title: "Podsphere",
-    tag: "Web Design",
-    description:
-      "Website streaming podcast dengan pemutar audio, halaman library, dan konten unggulan.",
-    imgSrc: "/Podsphere.png",
-  },
-  {
-    id: 5,
-    title: "Crypnative",
-    tag: "Web Design",
-    description:
-      "Landing page editor gambar online berbasis AI dengan bagian fitur dan alur kerja.",
-    imgSrc: "/Crypnative.png",
-  },
-  {
-    id: 6,
-    title: "Bitreon",
-    tag: "Web Design",
-    description:
-      "Landing page teknologi AI untuk rendering dan simulasi, bergaya gelap dengan aksen neon.",
-    imgSrc: "/Bitreon.png",
-  },
-];
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { projects } from "@/data/projects";
+import Reveal from "@/components/Reveal";
 
 const Projects: React.FC = () => {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+
+  const scrollToIndex = (index: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+    const card = cards[index];
+    if (!card || !cards[0]) return;
+    track.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: "smooth" });
+  };
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track) return;
+    const cards = Array.from(track.children) as HTMLElement[];
+    let closest = 0;
+    let min = Infinity;
+    const base = cards[0]?.offsetLeft ?? 0;
+    cards.forEach((card, i) => {
+      const diff = Math.abs(card.offsetLeft - base - track.scrollLeft);
+      if (diff < min) {
+        min = diff;
+        closest = i;
+      }
+    });
+    setActive(closest);
+  };
+
+  // Scroll vertikal di atas slider tetap menggulir halaman, bukan nyangkut di track.
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        window.scrollTo({
+          top: window.scrollY + e.deltaY,
+          behavior: "instant" as ScrollBehavior,
+        });
+      }
+    };
+    track.addEventListener("wheel", onWheel, { passive: false });
+    return () => track.removeEventListener("wheel", onWheel);
+  }, []);
+
+  const prev = () => scrollToIndex(Math.max(active - 1, 0));
+  const next = () => scrollToIndex(Math.min(active + 1, projects.length - 1));
+
   return (
     <section
       id="work"
-      className="scroll-mt-24 max-w-6xl mx-auto px-6 py-20 md:py-28"
+      className="scroll-mt-24 max-w-6xl mx-auto px-6 pt-8 pb-20 md:pt-12 md:pb-24"
     >
-      <div className="mb-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-          01 / Selected Work
-        </p>
-        <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
-          Projects I&apos;ve worked on
-        </h2>
-        <p className="mt-4 max-w-xl text-[#c7c7c7] leading-relaxed">
-          Klik kartu untuk melihat preview tiap project.
-        </p>
-      </div>
+      <Reveal className="mb-10 flex items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+            01 / Selected Work
+          </p>
+          <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
+            Projects I&apos;ve worked on
+          </h2>
+          <p className="mt-4 max-w-xl text-[#c7c7c7] leading-relaxed">
+            Click a card to open the detail page for each project.
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {projects.map((project) => (
-          <a
-            key={project.id}
-            href={encodeURI(project.imgSrc)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col bg-surface border border-line rounded-card overflow-hidden hover:border-accent/60 transition-colors"
+        {projects.length > 0 && (
+        <div className="hidden sm:flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={prev}
+            disabled={active === 0}
+            aria-label="Previous project"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-line text-white hover:border-accent hover:text-accent disabled:opacity-30 disabled:hover:border-line disabled:hover:text-white transition-colors"
           >
+            <FaArrowLeft className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={next}
+            disabled={active === projects.length - 1}
+            aria-label="Next project"
+            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-line text-white hover:border-accent hover:text-accent disabled:opacity-30 disabled:hover:border-line disabled:hover:text-white transition-colors"
+          >
+            <FaArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+        )}
+      </Reveal>
+
+      {projects.length === 0 ? (
+        <Reveal>
+          <div className="rounded-card border border-dashed border-line bg-surface/50 px-6 py-16 text-center text-sm text-muted">
+            New work is on the way. Check back soon.
+          </div>
+        </Reveal>
+      ) : (
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        className="no-scrollbar flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-pl-6 scroll-pr-6 pb-2 -mx-6 px-6 scroll-smooth"
+      >
+        {projects.map((project, index) => (
+          <Reveal
+            key={project.slug}
+            delay={index * 80}
+            className="shrink-0 snap-start w-[85%] sm:w-[380px] flex"
+          >
+            <Link
+              href={`/work/${project.slug}`}
+              className="group w-full flex flex-col bg-surface border border-line rounded-card overflow-hidden hover:border-accent/60 transition-colors"
+            >
             <div className="relative aspect-[16/10] overflow-hidden bg-charcoal">
               <img
                 src={encodeURI(project.imgSrc)}
@@ -117,13 +148,15 @@ const Projects: React.FC = () => {
                 </p>
               </div>
               <span className="shrink-0 mt-1 inline-flex items-center gap-2 text-xs border border-line rounded-pill px-3 py-1.5 text-[#c7c7c7] group-hover:border-accent group-hover:text-accent transition-colors">
-                Lihat
-                <FaArrowUpRightFromSquare className="w-3 h-3" />
-              </span>
-            </div>
-          </a>
+                View detail
+                <FaArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
         ))}
       </div>
+      )}
     </section>
   );
 };

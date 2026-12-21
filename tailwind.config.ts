@@ -15,8 +15,8 @@ export default {
         line: "#363636",
         muted: "#828282",
         accent: {
-          DEFAULT: "#4ADE80",
-          dim: "#14ad4d",
+          DEFAULT: "#a73ebc",
+          dim: "#862f97",
           blue: "#578cff",
           yellow: "#d6af42",
         },

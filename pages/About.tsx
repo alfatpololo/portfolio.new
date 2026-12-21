@@ -1,4 +1,5 @@
 import MainLayout from "@/components/MainLayout";
+import Reveal from "@/components/Reveal";
 
 const experience = [
   {
@@ -45,50 +46,56 @@ export const AboutSection: React.FC = () => {
       className="scroll-mt-24 border-t border-line bg-charcoal"
     >
       <div className="max-w-6xl mx-auto px-6 py-20 md:py-28">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-          02 / About
-        </p>
-        <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
-          M Alfath Aditya
-        </h2>
-        <p className="mt-2 font-heading text-xl md:text-2xl text-muted">
-          UI/UX Engineer
-        </p>
+        <Reveal>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+            02 / About
+          </p>
+          <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
+            M Alfath Aditya
+          </h2>
+          <p className="mt-2 font-heading text-xl md:text-2xl text-muted">
+            Product Designer
+          </p>
+        </Reveal>
 
-        <p className="mt-8 max-w-3xl text-base md:text-lg text-[#c7c7c7] leading-relaxed">
-          Detail-oriented UI/UX Engineer and Designer with extensive experience
-          in creating intuitive digital interfaces. Proven track record in
-          developing wireframes, high-fidelity prototypes, and responsive
-          websites using modern frameworks like React and Next.js. Skilled in
-          bridging the gap between design and technology to enhance user
-          satisfaction and business growth.
-        </p>
+        <Reveal delay={100}>
+          <p className="mt-8 max-w-3xl text-base md:text-lg text-[#c7c7c7] leading-relaxed">
+            User-oriented Product Designer with extensive experience in
+            creating intuitive digital interfaces. I always aim to give users
+            the best solution and experience, with a proven track record in
+            developing wireframes, high-fidelity prototypes, and responsive
+            websites using modern frameworks like React and Next.js. Skilled in
+            bridging the gap between design and technology to enhance user
+            satisfaction and business growth.
+          </p>
+        </Reveal>
 
-        <div className="mt-14">
+        <Reveal className="mt-14">
           <h3 className="text-sm font-semibold uppercase tracking-[0.15em] text-muted mb-2">
             Experience
           </h3>
           <ul>
-            {experience.map((item) => (
-              <li
-                key={`${item.company}-${item.year}`}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-t border-line py-5"
-              >
-                <div>
-                  <p className="font-heading text-base md:text-lg font-medium text-white">
-                    {item.company}
-                  </p>
-                  <p className="text-sm md:text-base text-muted mt-0.5">
-                    {item.role}
-                  </p>
-                </div>
-                <span className="text-sm text-muted whitespace-nowrap">
-                  {item.year}
-                </span>
+            {experience.map((item, index) => (
+              <li key={`${item.company}-${item.year}`} className="border-t border-line">
+                <Reveal delay={index * 60}>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-5">
+                    <div>
+                      <p className="font-heading text-base md:text-lg font-medium text-white">
+                        {item.company}
+                      </p>
+                      <p className="text-sm md:text-base text-muted mt-0.5">
+                        {item.role}
+                      </p>
+                    </div>
+                    <span className="text-sm text-muted whitespace-nowrap">
+                      {item.year}
+                    </span>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
