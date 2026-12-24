@@ -382,6 +382,890 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "fonts-picker",
+    title: "Fonts Picker / Selector",
+    tag: "Web Builder · Design System",
+    description:
+      "A visual, multilingual-aware font selector that lets merchants preview typefaces, compare weights, and verify CJK language support before applying changes.",
+    imgSrc: "/fonts-picker/font picker 1.svg",
+    overview:
+      "In Storeberry's Style settings, merchants configure separate Heading and Content typography across Hong Kong Traditional Chinese, Hong Kong English, and Japanese storefronts. Working solo, I redesigned the font picking experience from plain text dropdowns into a searchable visual selector with live specimen previews, upfront weight controls, and explicit language-support badges so merchants stop guessing how a typeface will look—or break—across locales.",
+    highlights: [
+      "Replaces blind text dropdowns with searchable System Fonts and Google Fonts preview cards ('Aa The quick brown fox')",
+      "Explicit Language Support badges (EN, ZH, ZH - TW) prevent broken glyph fallbacks across multilingual stores",
+      "Evolved from a cramped vertically stacked panel into a side-by-side drawer so browsing and configuring stay visible together",
+      "Upgraded font weight from a nested dropdown to a one-click segmented control (Regular, Medium, Bold) alongside an 'Aa Bb Cc 123' preview",
+    ],
+    meta: {
+      role: "Product Designer",
+      platform: "Web",
+      year: "2026",
+      team: "Solo",
+      status: "Live",
+      productLink: "https://www.storeberry.ai/",
+    },
+    problem:
+      "Inside Storeberry's Site style panel, typography isn't a single global choice—merchants assign fonts separately for Traditional Chinese (HK), English (HK), and Japanese across Headings, Content, and Links. Relying on plain dropdown names forces non-technical store owners into trial and error: picking a font blind, saving to check the preview, and discovering too late that the font lacks Chinese glyph support or doesn't match their brand tone.",
+    solution:
+      "I introduced a dedicated Select Font Family drawer grouped into System Fonts and Google Fonts with live specimen cards and instant search filtering. Selecting a typeface opens Fonts Config with a larger 'Aa Bb Cc 123' preview, clear EN / ZH / ZH - TW support tags, and an explicit Apply Font action. After noticing that stacking the config below the list squeezed visible fonts on smaller laptop heights, I moved Fonts Config into a side-by-side dual pane and turned the Weight dropdown into a direct Regular / Medium / Bold toggle.",
+    result:
+      "Shipped live inside Storeberry's Online Store style editor in 2026. Merchants can now search, visually compare, verify multilingual compatibility, and lock in font weights in a single flow without losing their place in the Site settings panel—cutting the guesswork out of setting up Hong Kong and APAC storefronts.",
+    notes:
+      "Solo end-to-end design (2026) for Storeberry's Online Store Style editor (demo environment: Storeberry Flower Uat). All three design screens map directly to the workflow evolution—from visual discovery to the stacked configuration draft and the final side-by-side selector.",
+    showcase: [
+      "/fonts-picker/font picker 1.svg",
+      "/fonts-picker/font picker 2.svg",
+      "/fonts-picker/font picker 3.svg",
+    ],
+    milestones: [
+      {
+        id: "context",
+        title: "Context",
+        body: "Storeberry merchants serve multilingual shoppers, which is why the Online Store > Style > Site panel splits Heading and Content font families across Hong Kong Traditional Chinese, Hong Kong English, and Japanese. Getting typography right sets the tone for the entire storefront alongside primary colors, borders, and links.",
+        images: [
+          {
+            src: "/fonts-picker/font picker 1.svg",
+            label: "Visual Font Browser (System vs. Google Fonts)",
+            caption:
+              "Triggered right beside the Site style panel, the Select Font Family drawer replaces blind dropdown lists with live search and 'Aa The quick brown fox' preview cards separated into System Fonts (Arial, Times New Roman, Georgia, Verdana) and Google Fonts (Inter, Roboto, Poppins, Plus Jakarta Sans).",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem",
+        body: "Standard font dropdowns hide the two things merchants actually need before clicking Save: what the typeface looks like and which scripts it supports. For Hong Kong and regional stores juggling English and Chinese copy on the same page, picking an incompatible font causes awkward fallback styling and repeated trial-and-error edits.",
+        images: [],
+      },
+      {
+        id: "design-decision",
+        title: "Iteration — Stacked Drawer Bottleneck",
+        body: "My first configuration draft placed the Fonts Config panel vertically beneath the font list so users could adjust weight and inspect language coverage in one column. While functional, it visually cramped the browser—cutting the scrollable font list down to fewer than three visible cards and hiding weight choices inside another dropdown.",
+        images: [
+          {
+            src: "/fonts-picker/font picker 2.svg",
+            label: "Draft 1 — Vertically Stacked Fonts Config",
+            caption:
+              "Selecting Arial reveals Fonts Config underneath with an 'Aa Bb Cc 123' specimen, a Weight dropdown (Bold), Language Support pills (EN, ZH, ZH - TW), and an Apply Font button—solving clarity but squeezing list browsing space.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Solution — Dual-Pane Drawer & Instant Controls",
+        body: "To give merchants breathing room without covering the entire storefront preview, I split Select Font Family and Fonts Config into side-by-side panels. Users can filter fonts live (e.g., searching 'M' for Montserrat and Merriweather) while toggling Regular, Medium, or Bold in one click and checking EN, ZH, and ZH - TW coverage before applying.",
+        images: [
+          {
+            src: "/fonts-picker/font picker 3.svg",
+            label: "Final — Side-by-Side Search & Segmented Weights",
+            caption:
+              "Typing 'M' filters both System and Google Fonts instantly while the right-hand Fonts Config displays Montserrat with a 1-click Regular / Medium / Bold segmented control, Aa Bb Cc 123 preview, and multilingual support badges before clicking Apply Font.",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Result",
+        body: "Shipped live inside Storeberry's Online Store style customizer in 2026. Merchants gained a calm, self-contained workflow to browse, filter, verify language compatibility, and apply weights without jumping back and forth between dropdowns and live storefront reloads.",
+        images: [],
+      },
+      {
+        id: "reflection",
+        title: "Reflection",
+        body: "Comparing the stacked draft against the side-by-side layout underscored how much spatial hierarchy shapes confidence in editor tools. Even more important for APAC e-commerce was treating Language Support as a first-class metadata tag—saving merchants from broken typography before it ever reaches a customer.",
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: "store-availability",
+    title: "Store Availability",
+    tag: "Web Builder · E-Commerce SaaS",
+    description:
+      "A collapsible per-branch stock accordion on Storeberry's omnichannel product page, so shoppers can check nearby store stock before they buy.",
+    imgSrc: "/store-availability/STORE AVAILABILITY.svg",
+    overview:
+      "Storeberry's product detail page serves shoppers who want to know whether an item is ready at a physical branch, not only whether it exists in the warehouse. Working solo, I designed the Store Availability accordion that sits with the variant selectors, shows per-branch status at a glance, and defines clear in-stock, low-stock, and out-of-stock rules for engineers.",
+    highlights: [
+      "Per-branch stock list inside an accordion placed directly below the Color and Size selectors",
+      "Three explicit states — In Stock, Low Stock, Out of Stock — with counts shown only when a count helps",
+      "JSON payload examples for in_stock, low_stock, and out_of_stock using storeName, stockStatus, and stockCount",
+      "Field specification that documents when the count appears and states that stockCount: 0 is omitted from the badge",
+      "Design-token mapping for the accordion shell so it matches sibling accordions on the product page",
+    ],
+    meta: {
+      role: "Product Designer",
+      platform: "Web",
+      year: "2026",
+      team: "Solo",
+      status: "Live",
+      productLink: "https://www.storeberry.ai/",
+    },
+    problem:
+      "On an omnichannel storefront, shoppers often check a product page to decide whether to buy online or visit a branch. Plain product pages hide branch-level stock, so customers call the store or arrive to find the last unit gone. Even when stock data exists, raw counts and ambiguous labels raise more questions than they answer — especially when a branch has zero stock or only a few units left.",
+    solution:
+      "I designed Store Availability as a collapsible accordion that sits below the Color and Size selectors, listing each branch with its name on the left and status on the right. The design defines three states — In Stock with an available count, Low Stock with a small remaining count, and Out of Stock with no count — paired with JSON payload samples and a field table so engineering and content stay aligned. Counts are omitted on the Out of Stock badge (stockCount: 0), and the component anatomy, collapsed header, and token mapping are documented for handoff.",
+    result:
+      "Shipped live on Storeberry in 2026 as part of the omnichannel product detail page. Shoppers can open the accordion and see which branches carry the product, while the engineering team received payload examples and state rules that cover zero-stock and low-stock edge cases without guesswork.",
+    notes:
+      "Solo end-to-end design (2026) for Storeberry's Online Store product detail page. Screens use demo catalog data (Camp Fire Family SolarSafe Tee). Branch names in the PDP frames are placeholder stores; the JSON samples cover the full in-stock, low-stock, and out-of-stock range.",
+    showcase: [
+      "/store-availability/STORE AVAILABILITY.svg",
+      "/store-availability/PDP - With Collapsed Accordion 01.svg",
+      "/store-availability/PDP - With Collapsed Accordion 02.svg",
+      "/store-availability/PDP - With Collapsed Accordion 03.svg",
+      "/store-availability/PDP - With Collapsed Accordion 04.svg",
+      "/store-availability/PDP - With Collapsed Accordion 05.svg",
+      "/store-availability/PDP - With Collapsed Accordion 06.svg",
+      "/store-availability/Property 1=collasped accordion.svg",
+      "/store-availability/Property 1=store-availability-accordion.svg",
+      "/store-availability/Property 1=base-accordion.svg",
+      "/store-availability/Property 1=spec-accordion.svg",
+      "/store-availability/Property 1=promotion-accordion.svg",
+      "/store-availability/Variant 1_ In Stock.svg",
+      "/store-availability/Variant 2_ Low Stock.svg",
+      "/store-availability/Variant 3_ Out of Stock.svg",
+      "/store-availability/Data Structure JSON 01.svg",
+      "/store-availability/Data Structure JSON 02.svg",
+      "/store-availability/Data Structure JSON 03.svg",
+      "/store-availability/Description Field.svg",
+      "/store-availability/Editor UI.svg",
+    ],
+    milestones: [
+      {
+        id: "context",
+        title: "Context",
+        body: "Storeberry's product detail page stacks Promotion Information, Product Information, Color and Size selectors, and Product Specifications in one column. For merchants who sell online and through Hong Kong branches, shoppers need branch-level availability close to the buy decision. Store Availability extends that stack with one accordion that lists stock per store.",
+        images: [
+          {
+            src: "/store-availability/STORE AVAILABILITY.svg",
+            label: "Store Availability — Feature Overview",
+            caption:
+              "Overview board that collects the accordion variants, the three status cards, the PDP placement, JSON samples, and the field and token specs in one place.",
+          },
+          {
+            src: "/store-availability/PDP - With Collapsed Accordion 01.svg",
+            label: "PDP — Store Availability Expanded",
+            caption:
+              "On the live product page, Store Availability sits below the Color (White, Camouflage) and Size (XS, S, MD) selectors and lists Broadway Flagship (15 available), Soho Boutique (8 available), and Brooklyn Warehouse (24 available), each marked In Stock.",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem",
+        body: "Before this feature, branch stock lived outside the storefront. Shoppers had to call a branch or take a chance on visiting, and merchants had no structured way to answer whether an item is available in store right now. A collapsed accordion is the default state on the page, so the component has to earn the tap: the header must read clearly and the open list must scan in one glance.",
+        images: [
+          {
+            src: "/store-availability/PDP - With Collapsed Accordion 02.svg",
+            label: "PDP — Store Availability Collapsed (Default State)",
+            caption:
+              "The default frame shows the accordion closed between the variant selectors and Product Specifications, so the product page stays short until a shopper asks for branch detail.",
+          },
+        ],
+      },
+      {
+        id: "design-decision",
+        title: "Design Decision — States, Hierarchy & Edge Cases",
+        body: "I treated branch availability as three states rather than one number. In Stock pairs the status with an available count, Low Stock shows a small remaining count, and Out of Stock shows the status alone. Collapsed and expanded accordion variants share one shell across Store Availability, Promotion Information, and Product Information, so the page keeps a single accordion pattern.",
+        images: [
+          {
+            src: "/store-availability/Property 1=collasped accordion.svg",
+            label: "Accordion — Collapsed Header",
+            caption:
+              "The closed header row with a chevron gives shoppers one predictable tap target and marks the default state of the component.",
+          },
+          {
+            src: "/store-availability/Property 1=store-availability-accordion.svg",
+            label: "Accordion — Store Availability Expanded",
+            caption:
+              "The expanded state lists branch names on the left and stock status with counts on the right, with the three branches stacked in a single column.",
+          },
+          {
+            src: "/store-availability/Variant 1_ In Stock.svg",
+            label: "State Card — In Stock",
+            caption:
+              "In Stock card pairs the positive status label with the available unit count for a branch that has healthy stock.",
+          },
+          {
+            src: "/store-availability/Variant 2_ Low Stock.svg",
+            label: "State Card — Low Stock",
+            caption:
+              "Low Stock card surfaces a small remaining count so the shopper can see limited availability at that branch.",
+          },
+          {
+            src: "/store-availability/Variant 3_ Out of Stock.svg",
+            label: "State Card — Out of Stock",
+            caption:
+              "Out of Stock card shows the status only; a count of zero is not shown on the badge.",
+          },
+          {
+            src: "/store-availability/Property 1=base-accordion.svg",
+            label: "Accordion — Base Expanded Row",
+            caption:
+              "The shared expanded accordion row that serves as the base for promotion and product information content on the same page.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Final Design — Payloads, Field Spec & Token Mapping",
+        body: "The handoff pairs the UI with the data contract. JSON samples cover in_stock, low_stock, and out_of_stock using storeName, stockStatus, and stockCount; a field specification documents when the count is shown and confirms that stockCount: 0 is omitted from the badge. The accordion token map ties the editor UI to the design system, and the shared shell is shown with promotion and specification content so the same component serves multiple sections.",
+        images: [
+          {
+            src: "/store-availability/Data Structure JSON 01.svg",
+            label: "JSON Payload — Out of Stock",
+            caption:
+              "Sample payload for a branch with out_of_stock status and stockCount 0 (Brooklyn Warehouse, Camp Fire Family SolarSafe Tee).",
+          },
+          {
+            src: "/store-availability/Data Structure JSON 02.svg",
+            label: "JSON Payload — Low Stock",
+            caption:
+              "Sample payload for a branch with low_stock status and a low stockCount (Soho Boutique, stockCount 3).",
+          },
+          {
+            src: "/store-availability/Data Structure JSON 03.svg",
+            label: "JSON Payload — In Stock",
+            caption:
+              "Sample payload for a branch with in_stock status and a healthy stockCount (Broadway Flagship, stockCount 15).",
+          },
+          {
+            src: "/store-availability/Description Field.svg",
+            label: "Field Specification — storeName, stockStatus & stockCount",
+            caption:
+              "Field table for the payload: storeName (display name shown in the UI), stockStatus (badge variant: in_stock, low_stock, out_of_stock), and stockCount (exact inventory count; omitted from the badge when 0).",
+          },
+          {
+            src: "/store-availability/Property 1=spec-accordion.svg",
+            label: "Accordion Shell — Product Specification Content",
+            caption:
+              "The same accordion shell filled with product specification rows (product name, material, rating), showing reuse beyond stock data.",
+          },
+          {
+            src: "/store-availability/Property 1=promotion-accordion.svg",
+            label: "Accordion Shell — Promotion & Terms Content",
+            caption:
+              "An expanded accordion with remaining time, promotion duration, selected variants, and related promotion links, documenting how rich content behaves inside the shell.",
+          },
+          {
+            src: "/store-availability/Editor UI.svg",
+            label: "Editor UI — Accordion Design Token Mapping",
+            caption:
+              "Token table for the accordion: Background Expanded bg.surface, Background Collapsed bg.primary.soft, Border Expanded border.default, Border Collapsed border.primary.soft, Border Radius radius.md (8px); Title colors, Inter font family, 16px size, 600 weight; Store Item background, divider, and padding space.3 (12px) with space.5 (20px).",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Result — Full PDP Integration",
+        body: "Shipped live on Storeberry in 2026. Full PDP frames walk through the feature in context: the accordion opens directly under Color and Size, keeps its state styling consistent with sibling accordions (Promotion Information, Product Information, Product Specifications), and shows branch rows that scan cleanly at desktop width.",
+        images: [
+          {
+            src: "/store-availability/PDP - With Collapsed Accordion 03.svg",
+            label: "PDP — Expanded List with Free Gift & Specs",
+            caption:
+              "Expanded Store Availability list shown together with the Free Gift row and Product Specifications below it.",
+          },
+          {
+            src: "/store-availability/PDP - With Collapsed Accordion 04.svg",
+            label: "PDP — Expanded Accordion in Page Context",
+            caption:
+              "Expanded accordion frame with the Color and Size selectors above and Product Specifications below.",
+          },
+          {
+            src: "/store-availability/PDP - With Collapsed Accordion 05.svg",
+            label: "PDP — Branch Row Spacing Check",
+            caption:
+              "Expanded accordion state that verifies branch row spacing and the right-aligned In Stock status at desktop width.",
+          },
+          {
+            src: "/store-availability/PDP - With Collapsed Accordion 06.svg",
+            label: "PDP — Final Expanded Frame",
+            caption:
+              "Final expanded frame that confirms the accordion sits cleanly inside the full product page stack.",
+          },
+        ],
+      },
+      {
+        id: "reflection",
+        title: "Reflection",
+        body: "Placing branch stock next to the variant selectors made it part of the buy decision instead of a footnote. The clearest lesson was writing the edge-case rules down: stating that stockCount: 0 is omitted from the badge and giving exact token mappings prevented the kind of tiny mismatch that later turns into a bug. Next, I would test how three or more branches behave when a store has ten or more locations, and define truncation and empty-state copy for stores that do not offer in-store stock.",
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: "navbar-row-settings",
+    title: "Navbar Row Settings",
+    tag: "Web Builder · E-Commerce SaaS",
+    description:
+      "Row-based controls for Storeberry's header menu, so merchants can shape multi-row navigation, alignment, and dividers without touching a theme file.",
+    imgSrc: "/navbar-row-settings/Content config 02.svg",
+    overview:
+      "Storeberry's header menu is configured inside the web builder's Configuration panel under Header and Menu. Working solo, I designed the Menu Content and Style controls that let merchants split navigation into up to four rows, set how many items sit per row, choose alignment, and turn dividers on or off, with the editor canvas updating as they change values.",
+    highlights: [
+      "Menu Layout controls in the Content tab: Number of rows (1–4), Items per row, Alignment (Left, Center, Right), and Show Divider",
+      "Row options grew from three to four after testing longer storefront menus",
+      "Show Divider adds separators between rows and a closing rule under the list in the canvas preview",
+      "Style tab groups Background, Border (with Divider color and size), List Item, Thumbnails, Banner & Card Display, and Advance Setting",
+      "Sticky Revert Default Setting action at the bottom of the Style tab gives a safe way back to defaults",
+    ],
+    meta: {
+      role: "Product Designer",
+      platform: "Web",
+      year: "2026",
+      team: "Solo",
+      status: "Live",
+      productLink: "https://www.storeberry.ai/",
+    },
+    problem:
+      "The header menu started as a single row, which worked for small catalogs. Merchants with more departments and campaign pages needed a multi-row navigation, yet the Menu section stayed collapsed in the Configuration panel and the canvas drew every tab item in one wrapping line. With one row selected and twelve tab items, the preview still broke onto a second line with no control over alignment or separation, so the preview did not match what merchants intended.",
+    solution:
+      "I added a Menu style panel under Header in Configuration with a Content tab that makes row structure explicit: Number of rows as a segmented control, Items per row, Alignment (Left, Center, Right), and a Show Divider toggle. The canvas redraws as each value changes, and the row options grew to four to cover denser menus. The Style tab carries the visual controls — Background, Border (with Divider color and size), List Item, Thumbnails, Banner & Card Display, Advance Setting — plus a persistent Revert Default Setting action at the bottom.",
+    result:
+      "Shipped live in Storeberry's web builder in 2026. Merchants can shape a multi-row header navigation, add or remove divider lines, and restyle the header from one panel while the canvas updates in place. The sticky reset action gives a safe way back to defaults without hunting through sections.",
+    notes:
+      "Solo end-to-end design (2026) for Storeberry's web builder. Demo canvas uses placeholder tab items (Abcde Limited Store). The screenshot set covers Content tab frames 01–04 and Style tab frames 05–07.",
+    showcase: [
+      "/navbar-row-settings/Content config 01.svg",
+      "/navbar-row-settings/Content config 02.svg",
+      "/navbar-row-settings/Content config 03.svg",
+      "/navbar-row-settings/Content config 04.svg",
+      "/navbar-row-settings/Style Config 05.svg",
+      "/navbar-row-settings/Style Config 06.svg",
+      "/navbar-row-settings/Style Config 07.svg",
+    ],
+    milestones: [
+      {
+        id: "context",
+        title: "Context",
+        body: "In Storeberry's web builder, the header lives in the Configuration panel under Site Components. Header and Menu appear as collapsed sections, and the canvas shows the storefront header as it will render. Every menu change starts from this panel, so the row controls had to fit inside the same compact inspector pattern used by other components.",
+        images: [
+          {
+            src: "/navbar-row-settings/Content config 01.svg",
+            label: "Configuration Panel — Header & Menu Entry",
+            caption:
+              "The Configuration panel lists Header and Menu as collapsed sections while the editor canvas shows an empty header preview — the entry point before menu structure is set.",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem — Menus Outgrowing One Row",
+        body: "With one row selected and Items per row set to 6, twelve tab items still wrapped onto a second line on the canvas. Merchants had no control to declare the row structure they wanted, and the first pass offered only three row options, which left denser navigation plans without a clean target layout.",
+        images: [
+          {
+            src: "/navbar-row-settings/Content config 02.svg",
+            label: "Early Content Controls — Three Row Options",
+            caption:
+              "The first pass limited Number of rows to 1–3, with Items per row set to 6 and Alignment Left; twelve tab items still broke onto a second line in the canvas.",
+          },
+        ],
+      },
+      {
+        id: "design-decision",
+        title: "Design Decision — Rows, Alignment & Dividers",
+        body: "I made row structure a direct choice instead of an emergent result. Number of rows became a segmented control that expanded to four options, paired with Items per row and a three-way Alignment control. Show Divider became a single toggle that draws rules between rows and under the list, so merchants can separate multi-row navigation without editing borders item by item.",
+        images: [
+          {
+            src: "/navbar-row-settings/Content config 03.svg",
+            label: "Menu Layout — Four Row Options",
+            caption:
+              "Number of rows expanded to 1–4 for longer menus, with the canvas keeping a live preview as values change.",
+          },
+          {
+            src: "/navbar-row-settings/Content config 04.svg",
+            label: "Show Divider Enabled",
+            caption:
+              "Turning Show Divider on draws a separator between the rows and closes the list with a bottom rule in the preview.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Final Design — Style Tab & Divider Controls",
+        body: "Structure decisions sit in Content, visual decisions sit in Style. The Style tab groups Background, Border, List Item, Thumbnails, Banner & Card Display, and Advance Setting, with Divider Color and Divider size nested inside Border. A sticky Revert Default Setting button stays at the bottom so merchants can undo style changes without scrolling back.",
+        images: [
+          {
+            src: "/navbar-row-settings/Style Config 05.svg",
+            label: "Style Tab Entry — Collapsed Menu Panel",
+            caption:
+              "Opening the Menu section in the Configuration panel while the two-row menu preview stays visible on the canvas.",
+          },
+          {
+            src: "/navbar-row-settings/Style Config 06.svg",
+            label: "Style Tab — Appearance & Layout Controls",
+            caption:
+              "The Style tab lists Background, Border, List Item, Thumbnails, Banner & Card Display, and Advance Setting, with a sticky Revert Default Setting action at the bottom.",
+          },
+          {
+            src: "/navbar-row-settings/Style Config 07.svg",
+            label: "Style Tab — Border & Divider Settings Expanded",
+            caption:
+              "Expanding Border reveals Divider Color (Neutral-light) and Divider size (sm) while the rest of the Style sections stay in place.",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Result",
+        body: "Shipped live on Storeberry in 2026. Merchants can build a multi-row header menu, line up items to the left, center, or right, add dividers, and restyle the header from one panel while the canvas reflects each change. The pattern matches the Content and Style tab split used by other builder blocks, so the header settings feel familiar next to product and gallery components.",
+        images: [],
+      },
+      {
+        id: "reflection",
+        title: "Reflection",
+        body: "The row controls looked simple on screen, but most of the work was deciding what happens when item count, row count, and alignment disagree — for example, twelve items across one row with six per row. Next, I would add an explicit overflow rule and an empty state for menus with fewer items than a row can hold, and test the sticky reset action against long pages where the panel scrolls past several sections.",
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: "template-library",
+    title: "Template Library",
+    tag: "Web Builder · E-Commerce SaaS",
+    description:
+      "A guided template and style selection flow that takes Storeberry merchants from a first template choice to a customized storefront, without forcing a full redesign at every step.",
+    imgSrc: "/template-library/Change style flow/theme library.svg",
+    overview:
+      "Storeberry merchants choose a template and a style before they ever open the editor. Working solo, I designed the Template Library flow that serves three entry points — the first-run Quick Journey, Change Theme, and Change Style — with one shared template picker, a style grid, a desktop-and-mobile Style Preview, a clear confirmation step, and a loading transition into the web builder. The result lets merchants switch a look without losing their layout, or switch a template without guessing what happens next.",
+    highlights: [
+      "One shared template picker reused across Quick Journey, Change Theme, and Change Style, with category tabs (All, SaaS, Fashion, Product, Portfolio, Business) and search",
+      "Style grid that keeps the current selection marked so each flow starts from the merchant's real choice",
+      "Style Preview pairs Desktop and Mobile views and states that the layout stays while the visual style changes",
+      "Confirmation dialog summarizes TEMPLATE and STYLE rows and notes that the setup can be changed in the editor at any time",
+      "Loading screen and loaded editor close the loop, and Style & Configuration keeps Theme Library one click away for later changes",
+    ],
+    meta: {
+      role: "Product Designer",
+      platform: "Web",
+      year: "2026",
+      team: "Solo",
+      status: "Live",
+      productLink: "https://www.storeberry.ai/",
+    },
+    problem:
+      "Choosing a template and choosing a style are different decisions, and merchants often confuse them. Changing a look can accidentally change the layout; changing a template can feel like losing previous work. When each entry point used its own picker and preview, shoppers had to guess what would change and what would stay. The flow also needed to explain itself for a first-time store owner who has not opened the editor yet.",
+    solution:
+      "I unified the flow around two separate layers: a template picker (Choose a Template) and a style grid (Choose a Style). The same picker and style grid serve Quick Journey, Change Theme, and Change Style, with the current selection kept visible and an action label that matches the path. The Style Preview screen compares Desktop and Mobile side by side and states plainly that the template layout stays and only the visual style changes. A small 'Use this setup?' dialog restates the TEMPLATE and STYLE choice, a loading screen prepares the store design, and the editor opens with a live preview. Inside the editor, Style & Configuration keeps Theme Library reachable for later changes.",
+    result:
+      "Shipped live in Storeberry in 2026. Merchants can move from a first-run template choice to a customized storefront with a clear preview before committing, and can revisit templates or styles later through Theme Library without redoing the whole setup. Because preview text says what changes, the flows are easier to explain and easier to trust.",
+    notes:
+      "Solo end-to-end design (2026) for Storeberry's template and style onboarding. Demo storefronts use placeholder catalog data (Abcde Limited Store) with apparel and accessories images. The 23 screens cover three flows of the same system: Change Style, Change Theme, and the Quick Journey path where no alternate style or theme is chosen.",
+    showcase: [
+      "/template-library/Quick Journey - No choosing another Style or Theme/1. Let’s build your store.svg",
+      "/template-library/Quick Journey - No choosing another Style or Theme/2. Choose a Template.svg",
+      "/template-library/Quick Journey - No choosing another Style or Theme/4. Choose a Style.svg",
+      "/template-library/Quick Journey - No choosing another Style or Theme/6. Apply Setup Confirmation.svg",
+      "/template-library/Quick Journey - No choosing another Style or Theme/8. Editor Loaded — Clean State.svg",
+      "/template-library/Quick Journey - No choosing another Style or Theme/9. Editor Loaded — Style Configuration Open.svg",
+      "/template-library/Quick Journey - No choosing another Style or Theme/Ready to Customize.svg",
+      "/template-library/Change style flow/theme library.svg",
+      "/template-library/Change style flow/4. Choose a Style.svg",
+      "/template-library/Change style flow/6. Apply Setup Confirmation.svg",
+      "/template-library/Change style flow/8. Editor Loaded — Clean State.svg",
+      "/template-library/Change style flow/9. Editor Loaded — Style Configuration Open.svg",
+      "/template-library/Change style flow/11. Loaded Theme.svg",
+      "/template-library/Change style flow/Ready to Customize.svg",
+      "/template-library/Change style flow/Ready to Customize-1.svg",
+      "/template-library/Change Theme Flow/theme library.svg",
+      "/template-library/Change Theme Flow/4. Choose a Style.svg",
+      "/template-library/Change Theme Flow/6. Apply Setup Confirmation.svg",
+      "/template-library/Change Theme Flow/8. Editor Loaded — Clean State.svg",
+      "/template-library/Change Theme Flow/9. Editor Loaded — Style Configuration Open.svg",
+      "/template-library/Change Theme Flow/11. Loaded Theme.svg",
+      "/template-library/Change Theme Flow/Ready to Customize.svg",
+      "/template-library/Change Theme Flow/Ready to Customize-1.svg",
+    ],
+    milestones: [
+      {
+        id: "context",
+        title: "Context — Three Entry Points, One Picker",
+        body: "Merchants meet templates in three places: the first-run Quick Journey, Change Theme inside the editor, and Change Style when only the look should change. All three started from the same Choose a Template step, so it had to show the catalog clearly, mark the current selection, and carry the right action label for each path.",
+        images: [
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/1. Let’s build your store.svg",
+            label: "Quick Journey — Let’s Build Your Store",
+            caption:
+              "First-run onboarding for a new Storeberry store, the starting point before any template or style is chosen.",
+          },
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/2. Choose a Template.svg",
+            label: "Choose a Template — Template Picker",
+            caption:
+              "Template picker with category tabs (All, SaaS, Fashion, Product, Portfolio, Business), search, and preview cards for each layout; the current template is marked with a check.",
+          },
+          {
+            src: "/template-library/Change style flow/theme library.svg",
+            label: "Template Picker — Change Style Flow",
+            caption:
+              "The same Choose a Template modal opened from the editor: Commerce Style is selected and the primary action reads Apply Theme.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/theme library.svg",
+            label: "Template Picker — Change Theme Flow",
+            caption:
+              "Template picker opened from the Change Theme path with Minimal Catalog selected, showing that the picker carries the current choice into the flow.",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem — Template vs. Style Confusion",
+        body: "A template controls layout and a style controls visual treatment, yet both pickers looked like generic card grids. Without the current choice marked and a clear action label, merchants could not tell whether they were about to change their layout or only their colors and type. The same style grid had to behave well whether a merchant arrived from onboarding, a theme change, or a quick style swap.",
+        images: [
+          {
+            src: "/template-library/Change style flow/4. Choose a Style.svg",
+            label: "Choose a Style — Change Style Flow",
+            caption:
+              "Style grid opened after template selection, with Luxury Neutral marked Selected so the current look stays visible.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/4. Choose a Style.svg",
+            label: "Choose a Style — Change Theme Flow",
+            caption:
+              "The same style grid with Modern Minimal selected, confirming each flow keeps the chosen preset in view.",
+          },
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/4. Choose a Style.svg",
+            label: "Choose a Style — Quick Journey",
+            caption:
+              "In the first-run Quick Journey, the style step pre-selects a recommended style instead of asking the merchant to switch template or theme.",
+          },
+        ],
+      },
+      {
+        id: "design-decision",
+        title: "Design Decision — Preview, Confirm, Then Load",
+        body: "I split commitment into three light steps. Style Preview shows Desktop and Mobile side by side and states that the template layout stays while the visual style changes. A small confirmation dialog repeats the TEMPLATE and STYLE rows and reminds merchants the setup can be changed later. A loading screen then prepares the store design before the editor opens.",
+        images: [
+          {
+            src: "/template-library/Change style flow/6. Apply Setup Confirmation.svg",
+            label: "Style Preview — Desktop & Mobile",
+            caption:
+              "Preview step pairing the template with the new style: Desktop and Mobile toggle, the line 'Same template layout. New visual style.', and Back / Use This Setup actions.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/6. Apply Setup Confirmation.svg",
+            label: "Style Preview — Change Theme Flow",
+            caption:
+              "The preview step reused in the Change Theme flow, showing the chosen style applied to the storefront before the merchant commits.",
+          },
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/6. Apply Setup Confirmation.svg",
+            label: "Style Preview — Quick Journey",
+            caption:
+              "First-run preview showing the recommended style on the storefront before the merchant confirms.",
+          },
+          {
+            src: "/template-library/Change style flow/8. Editor Loaded — Clean State.svg",
+            label: "Confirmation — Use This Setup? (Change Style)",
+            caption:
+              "Confirm dialog summarizing the choice as TEMPLATE and STYLE rows, with a note that the setup can be changed in the editor at any time.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/8. Editor Loaded — Clean State.svg",
+            label: "Confirmation — Use This Setup? (Change Theme)",
+            caption:
+              "The same confirm dialog in the Change Theme flow, keeping the wording and actions consistent.",
+          },
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/8. Editor Loaded — Clean State.svg",
+            label: "Confirmation — Use This Setup? (Quick Journey)",
+            caption:
+              "Confirmation step for the first-run flow, restating the chosen template and style before loading.",
+          },
+          {
+            src: "/template-library/Change style flow/9. Editor Loaded — Style Configuration Open.svg",
+            label: "Loading — Preparing Your Store Design (Change Style)",
+            caption:
+              "Transition screen with a progress indicator that tells the merchant the store design is being prepared.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/9. Editor Loaded — Style Configuration Open.svg",
+            label: "Loading — Preparing Your Store Design (Change Theme)",
+            caption:
+              "Loading state reused after the Change Theme confirmation, covering the wait while the new layout is applied.",
+          },
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/9. Editor Loaded — Style Configuration Open.svg",
+            label: "Loading — Preparing Your Store Design (Quick Journey)",
+            caption:
+              "First-run loading state that leads into the editor for the recommended setup.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Final Design — Loaded Editor States",
+        body: "Each flow ends in the same web builder shell: Site Components on the left, the live storefront preview in the middle, and the Component Edit Panel on the right. The frames differ by what changed — a new style keeps the template layout, while a new theme renders a different storefront — which gives the preview a clear before-and-after role.",
+        images: [
+          {
+            src: "/template-library/Quick Journey - No choosing another Style or Theme/Ready to Customize.svg",
+            label: "Editor Loaded — Quick Journey Result",
+            caption:
+              "The storefront opens in the web builder with Site Components, Component Edit Panel, and a live preview of the recommended template and style.",
+          },
+          {
+            src: "/template-library/Change style flow/Ready to Customize.svg",
+            label: "Editor Loaded — Change Style Result (Filled Button)",
+            caption:
+              "Loaded editor after applying the new style: the layout stays the same while the hero button updates to the filled style.",
+          },
+          {
+            src: "/template-library/Change style flow/Ready to Customize-1.svg",
+            label: "Editor Loaded — Change Style Result (Outlined Button)",
+            caption:
+              "Second state of the same loaded editor, with the hero button shown in its outlined variation.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/Ready to Customize.svg",
+            label: "Editor Loaded — Change Theme (Before State)",
+            caption:
+              "Loaded editor view with the original apparel storefront preview and the Site Components / Component Edit Panel open.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/Ready to Customize-1.svg",
+            label: "Editor Loaded — Change Theme (New Layout)",
+            caption:
+              "After the theme switch, the preview renders the new layout with a full-bleed hero, 'Industrial design meets fashion', and an Add to cart button.",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Result — Theme Library as a Return Path",
+        body: "After the flow, Style & Configuration in the editor groups System Styling (Global) and Theme Styling (Fundamental, Component), with Theme Library highlighted as the way back to the template picker. Merchants can return to the library after launch without starting over.",
+        images: [
+          {
+            src: "/template-library/Change style flow/11. Loaded Theme.svg",
+            label: "Style & Configuration — Theme Library Entry (Change Style)",
+            caption:
+              "The editor's Style & Configuration panel with Theme Library highlighted, giving merchants a consistent re-entry point after a style change.",
+          },
+          {
+            src: "/template-library/Change Theme Flow/11. Loaded Theme.svg",
+            label: "Style & Configuration — Theme Library Entry (Change Theme)",
+            caption:
+              "Style & Configuration with Theme Library highlighted in the Change Theme flow, so the same return path works after a full template change.",
+          },
+        ],
+      },
+      {
+        id: "reflection",
+        title: "Reflection",
+        body: "Templates and styles are easy to mix up when both are shown as card grids, so the flow works because it names the difference out loud at preview time. Next, I would test the picker with a larger template catalog and real search terms, and add a clearer warning when a template change could affect content the merchant already edited. I would also check how the three flows behave on small laptop heights where the preview needs to scroll.",
+        images: [],
+      },
+    ],
+  },
+  {
+    slug: "slider-header",
+    title: "Slider Header",
+    tag: "Web Builder · E-Commerce SaaS",
+    description:
+      "A header slider editor that lets merchants configure slides, autoplay, overlay content, buttons, navigation, and entrance animation for desktop, tablet, and mobile from one Banner Slider screen.",
+    imgSrc: "/slider-header/Content Panel.svg",
+    overview:
+      "Storeberry's Banner Slider fills the first screen of a storefront, so it carries many connected settings: slide images, slider format, autoplay and transition timing, overlay text and buttons, navigation controls, and entrance animation. Working solo, I designed the Banner Slider configuration screen in the admin (Online Store) and the matching Slider Header Content and Style panels in the web builder, so merchants can adjust details against a live preview with breakpoint tabs for Desktop, Tablet, and Mobile.",
+    highlights: [
+      "Breakpoint tabs (Desktop All sizes, Tablet 1000px, Mobile 768px) so slide limits and layout can differ per screen size",
+      "Slides panel with drag handles, a 2/6 counter, a Maximum 6 Slides rule, and a direct Add Image tile",
+      "Image Animation group: Auto Scroll, Duration (Seconds), Loop Slides, Transition Effect, Direction, and Transition Duration",
+      "Appearance group: Media Overlay toggle, Overlay Color, Overlay Style (Solid or Gradient), and Gradient Direction",
+      "Navigation group: Icons (Arrows, Chevrons, Large Arrows, Large Chevrons, None), Icon Background (None, Circle, Square), and Pagination (None, Pagination, Counter)",
+      "Typography reuses Storeberry's Fonts Picker for Title and Body, with Font size and Text Color",
+      "Builder Style panel supports animation targets: Entire Components, Image + Content, Image Component, and Content Only",
+    ],
+    meta: {
+      role: "Product Designer",
+      platform: "Web",
+      year: "2026",
+      team: "Solo",
+      status: "Live",
+      productLink: "https://www.storeberry.ai/",
+    },
+    problem:
+      "A header slider is rarely set once and forgotten. Merchants test autoplay speed, overlay contrast, button labels, slide order, and how the slide enters on load — and each change affects the first thing a shopper sees. The settings also depend on each other: overlay options only matter when Media Overlay is on, buttons only matter when Enable button is on, and navigation controls sit beside layout choices that change per breakpoint. Without clear grouping and a visible preview, merchants have to save and reload the storefront to judge contrast or spacing.",
+    solution:
+      "The Banner Slider screen keeps every decision on one page, ordered from the image layer to the content layer: Slider Format (Boxed, Full Width, Full Screen) and Image Animation at the top, then Slides with a clear slide limit and reorder handles, then Text, Section Link, Appearance (Media Overlay, Overlay Color, Overlay Style Solid or Gradient, Gradient Direction), Button, Layout (Direction, Alignment, Position, Gap, Padding, Width, Height), Typography & Button Style, and Animation Target. Navigation options appear as direct dropdowns for Icons, Icon Background, and Pagination. Title and Body fonts open Storeberry's Fonts Picker with System and Google Fonts, and the same block is configurable from the builder's Slider Header Content and Style panels, where animation can target Entire Components, Image + Content, Image Component, or Content Only with per-element settings.",
+    result:
+      "Shipped live in Storeberry's admin and web builder in 2026. Merchants can build and tune a header slider for Desktop, Tablet, and Mobile from one screen, with slide limits and layout controls that match the live storefront. The builder's Slider Header panels complement it with slide thumbnails, slider behavior, overlay content editing, and granular animation targets.",
+    notes:
+      "Solo end-to-end design (2026) for Storeberry's Online Store banner slider and web builder Slider Header block. Admin frames use demo data from Storeberry Flower (Uat) with an SCG Shooter Combat Gear placeholder slide; builder frames use Abcde Limited Store with an outdoor hero image. Frames 1–13 follow the Banner Slider screen states, and the Content Panel and Style Panel files show the builder sidebar.",
+    showcase: [
+      "/slider-header/1.svg",
+      "/slider-header/2.svg",
+      "/slider-header/3.svg",
+      "/slider-header/4.svg",
+      "/slider-header/5.svg",
+      "/slider-header/6.svg",
+      "/slider-header/7.svg",
+      "/slider-header/8.svg",
+      "/slider-header/9.svg",
+      "/slider-header/10.svg",
+      "/slider-header/11.svg",
+      "/slider-header/12.svg",
+      "/slider-header/13.svg",
+      "/slider-header/Content Panel.svg",
+      "/slider-header/Style Panel.svg",
+      "/slider-header/Style Panel 2.svg",
+      "/slider-header/Style Panel 3.svg",
+      "/slider-header/Style Panel 4.svg",
+    ],
+    milestones: [
+      {
+        id: "context",
+        title: "Context — Banner Slider & Builder Block",
+        body: "The slider is configured in two places: the admin Banner Slider screen under Online Store, and the Slider Header block inside the web builder. Both surfaces share the same mental model — slides first, then content on top, then timing and motion — so merchants meet the same terms and the same Fonts Picker in each place.",
+        images: [
+          {
+            src: "/slider-header/1.svg",
+            label: "Banner Slider — Default Configuration",
+            caption:
+              "The Banner Slider screen on Desktop (All sizes): Slider Format set to Full Width, Auto Scroll on with a 5 second duration, Fade transition, two of six slides, Title 'Shop Now', Body 'Here !!', and Media Overlay and Button both off.",
+          },
+          {
+            src: "/slider-header/Content Panel.svg",
+            label: "Builder — Slider Header Content Panel",
+            caption:
+              "The web builder Content panel for the Slider Header block: hero preview with 'Explore the Outdoors', slide list with Add Slide and Manage Media, slider behavior controls, overlay content toggle, Title/Body/Button fields, and content order.",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem — Connected Settings, Isolated Controls",
+        body: "Most slider settings only make sense in context. Overlay contrast depends on the image behind it, button styling depends on whether a button is enabled, and navigation arrows compete with the overlay text for attention. When those controls are spread across panels or hidden until a toggle is flipped, merchants lose track of what is active. Motion adds another layer: the slide can animate as a whole, or image and content can move on different timings.",
+        images: [],
+      },
+      {
+        id: "design-decision",
+        title: "Design Decision — Layer Order & Progressive Disclosure",
+        body: "I ordered the screen from the image layer outward. Slider Format and Image Animation sit above the Slides list, so the frame and timing are set before the merchant edits content. Appearance and Button groups keep dependent controls together, and the Navigation group appears as direct dropdowns for Icons, Icon Background, and Pagination. Typography reuses the shared Fonts Picker so font choice stays consistent with the rest of Storeberry.",
+        images: [
+          {
+            src: "/slider-header/2.svg",
+            label: "Appearance & Buttons — Overlay and Button On",
+            caption:
+              "Media Overlay turned on with a solid rgba(0,0,0,0.5) overlay and Enable button turned on with Button 1 Text 'Shop Now'; Layout padding switches to Left and Right.",
+          },
+          {
+            src: "/slider-header/3.svg",
+            label: "Layout — Position Added Below Alignment",
+            caption:
+              "A Position control sits under Alignment so the content block can be placed while padding and gap stay explicit.",
+          },
+          {
+            src: "/slider-header/4.svg",
+            label: "Direction — Horizontal Layout",
+            caption:
+              "Direction set to Horizontal, with the Button Style row shown as Button Type with a Solid value.",
+          },
+          {
+            src: "/slider-header/5.svg",
+            label: "Overlay — Gradient with Direction Up",
+            caption:
+              "Overlay Style switched from Solid to Gradient and Gradient Direction set to Up, showing that the overlay controls adapt to the selected style.",
+          },
+          {
+            src: "/slider-header/6.svg",
+            label: "Buttons — Adding a Second Call to Action",
+            caption:
+              "Two buttons configured on a horizontal layout with a gradient overlay: Button 1 'Shop Now' and Button 2 'Call Us', with Add Button and Remove Button actions below.",
+          },
+          {
+            src: "/slider-header/7.svg",
+            label: "Navigation Controls — Icons, Icon Background & Pagination",
+            caption:
+              "With Media Overlay and Button off, the Navigation group appears: Icons Arrows, Icon Background Circle, and Pagination Dots, and Body becomes a multi-line text area.",
+          },
+          {
+            src: "/slider-header/8.svg",
+            label: "Navigation — Icons Dropdown",
+            caption:
+              "The Icons dropdown lists Arrows, Chevrons, Large Arrows, Large Chevrons, and None, so merchants can turn navigation arrows off without leaving the row.",
+          },
+          {
+            src: "/slider-header/9.svg",
+            label: "Navigation — Icon Background Dropdown",
+            caption:
+              "Icon Background offers None, Circle, and Square to match the button and overlay style.",
+          },
+          {
+            src: "/slider-header/10.svg",
+            label: "Navigation — Pagination Dropdown",
+            caption:
+              "Pagination offers None, Pagination, and Counter, covering dot indicators and a slide counter.",
+          },
+          {
+            src: "/slider-header/11.svg",
+            label: "Navigation Defaults with Compact Body Field",
+            caption:
+              "Navigation defaults (Arrows, Circle, Dots) after the overlay and button tests, with the Body field shown as a single-line input.",
+          },
+          {
+            src: "/slider-header/12.svg",
+            label: "Typography — Fonts Picker for Title",
+            caption:
+              "Opening the Title font dropdown shows System Fonts (Arial, Times New Roman, Georgia, Verdana) and Google Fonts (Inter, Roboto, Poppins) with 'Aa The quick brown fox' specimen cards.",
+          },
+          {
+            src: "/slider-header/13.svg",
+            label: "Typography — Font Config with Weight & Language Support",
+            caption:
+              "The Fonts Config popover repeats the specimen 'Aa Bb Cc 123', Weight dropdown, Language Support badges (EN, ZH, ZH - TW), and Apply Font, matching the Fonts Picker pattern used in Style settings.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Final Design — Animation Targets in the Builder",
+        body: "Inside the builder's Slider Header Style panel, the Animation section sets the transition once and then decides what moves. Merchants choose an Animate target — Entire Components, Image + Content, Image Component, or Content Only — and tune Effect, Duration, Direction, and Start Delay to match the slide design.",
+        images: [
+          {
+            src: "/slider-header/Style Panel 2.svg",
+            label: "Builder Style Panel — Animate Image + Content",
+            caption:
+              "The Slider Header Style tab with Animate set to Image + Content, Transition effect Fade, Direction From right, Duration 600ms, and Start Delay 0ms.",
+          },
+          {
+            src: "/slider-header/Style Panel 3.svg",
+            label: "Builder Style Panel — Animate Image Component",
+            caption:
+              "Animate set to Image Component applies the transition to the image layer only, keeping the overlay text still.",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Result — Full Control with Live Preview",
+        body: "Shipped live in Storeberry's admin and web builder in 2026. The Banner Slider screen covers slides, timing, overlay, buttons, navigation, layout, typography, and animation per breakpoint, while the builder's Slider Header Content and Style panels handle the same block beside a live hero preview.",
+        images: [
+          {
+            src: "/slider-header/Style Panel.svg",
+            label: "Builder Style Panel — Animate Entire Components",
+            caption:
+              "Animate set to Entire Components moves image and content together with Fade, From right, 600ms duration, and 0ms start delay.",
+          },
+          {
+            src: "/slider-header/Style Panel 4.svg",
+            label: "Builder Style Panel — Content Only & Hero Preview",
+            caption:
+              "Animate set to Content Only reveals separate TITLE, BODY, and BUTTON settings (Effect, Duration, Direction, Delay) beside the live storefront preview with the 'Explore the Outdoors' hero and SHOP NOW button.",
+          },
+        ],
+      },
+      {
+        id: "reflection",
+        title: "Reflection",
+        body: "The hard part was not adding controls, but showing which ones matter at a given moment: overlay options only make sense with Media Overlay on, and per-element animation only makes sense with Content Only selected. The second lesson was consistency — reusing the same Fonts Picker in Banner Slider and the builder Typography section meant merchants did not have to learn two font flows. Next, I would validate the Tablet and Mobile tabs with realistic copy lengths and test how more than two buttons wrap inside the Boxed and Full Screen formats.",
+        images: [],
+      },
+    ],
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

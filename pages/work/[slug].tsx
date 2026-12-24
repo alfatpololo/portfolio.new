@@ -13,12 +13,17 @@ import {
 import MainLayout from "@/components/MainLayout";
 import Reveal from "@/components/Reveal";
 import {
+  Milestone,
   MilestoneImage,
   Project,
   getNextProject,
   getProject,
   projects,
 } from "@/data/projects";
+import {
+  Locale,
+  getProjectTranslation,
+} from "@/data/project-translations";
 
 interface WorkDetailProps {
   project: Project;
@@ -31,9 +36,131 @@ interface LightboxItem {
   caption?: string;
 }
 
+interface UiCopy {
+  back: string;
+  notFoundTitle: string;
+  role: string;
+  platform: string;
+  year: string;
+  team: string;
+  status: string;
+  productLink: string;
+  visitProduct: string;
+  notPublished: string;
+  problem: string;
+  solution: string;
+  result: string;
+  note: string;
+  showcase: string;
+  milestones: string;
+  nextProject: string;
+  fullView: string;
+  zoom: string;
+  zoomImage: string;
+  zoomLevel: (label: string) => string;
+  openImage: (label: string) => string;
+  openShowcase: (title: string, index: number) => string;
+  openGalleryImage: (label: string, index: number, count: number) => string;
+  galleryAlt: (title: string, index: number) => string;
+  showcaseAlt: (title: string) => string;
+  collapse: string;
+  showAll: (count: number) => string;
+  imagePreview: (title: string) => string;
+  closeGallery: string;
+  previousImage: string;
+  nextImage: string;
+  language: string;
+  readInEnglish: string;
+  readInIndonesian: string;
+}
+
+const COPY: Record<Locale, UiCopy> = {
+  en: {
+    back: "Back to work",
+    notFoundTitle: "Project not found",
+    role: "Role",
+    platform: "Platform",
+    year: "Year",
+    team: "Team",
+    status: "Status",
+    productLink: "Product Link",
+    visitProduct: "Visit product",
+    notPublished: "Not published yet",
+    problem: "Problem",
+    solution: "Solution",
+    result: "Result",
+    note: "Note",
+    showcase: "Showcase",
+    milestones: "Milestones",
+    nextProject: "Next project",
+    fullView: "Full view",
+    zoom: "Zoom",
+    zoomImage: "Zoom image",
+    zoomLevel: (label) => `Zoom level ${label}, click to change`,
+    openImage: (label) => `Open ${label}`,
+    openShowcase: (title, index) =>
+      `Open ${title} showcase image ${index + 1}`,
+    openGalleryImage: (label, index, count) =>
+      `Open ${label} image ${index + 1} of ${count}`,
+    galleryAlt: (title, index) => `${title} image ${index + 1}`,
+    showcaseAlt: (title) => `${title} Showcase`,
+    collapse: "Collapse sequence",
+    showAll: (count) => `Show all ${count} frames`,
+    imagePreview: (title) => `${title} image preview`,
+    closeGallery: "Close gallery",
+    previousImage: "Previous image",
+    nextImage: "Next image",
+    language: "Language",
+    readInEnglish: "Read in English",
+    readInIndonesian: "Baca dalam Bahasa Indonesia",
+  },
+  id: {
+    back: "Kembali ke work",
+    notFoundTitle: "Proyek tidak ditemukan",
+    role: "Peran",
+    platform: "Platform",
+    year: "Tahun",
+    team: "Tim",
+    status: "Status",
+    productLink: "Link Produk",
+    visitProduct: "Kunjungi produk",
+    notPublished: "Belum dipublikasikan",
+    problem: "Masalah",
+    solution: "Solusi",
+    result: "Hasil",
+    note: "Catatan",
+    showcase: "Galeri",
+    milestones: "Tahapan",
+    nextProject: "Proyek selanjutnya",
+    fullView: "Lihat penuh",
+    zoom: "Zoom",
+    zoomImage: "Perbesar gambar",
+    zoomLevel: (label) => `Level zoom ${label}, klik untuk ganti`,
+    openImage: (label) => `Buka ${label}`,
+    openShowcase: (title, index) =>
+      `Buka gambar ${title} nomor ${index + 1}`,
+    openGalleryImage: (label, index, count) =>
+      `Buka gambar ${label} nomor ${index + 1} dari ${count}`,
+    galleryAlt: (title, index) => `${title} gambar ${index + 1}`,
+    showcaseAlt: (title) => `${title} tampilan`,
+    collapse: "Tutup urutan",
+    showAll: (count) => `Lihat semua ${count} gambar`,
+    imagePreview: (title) => `Pratinjau gambar ${title}`,
+    closeGallery: "Tutup galeri",
+    previousImage: "Gambar sebelumnya",
+    nextImage: "Gambar berikutnya",
+    language: "Bahasa",
+    readInEnglish: "Read in English",
+    readInIndonesian: "Baca dalam Bahasa Indonesia",
+  },
+};
+
+const LOCALE_STORAGE_KEY = "work-locale";
+
 interface GalleryProps {
   items: MilestoneImage[];
   projectTitle: string;
+  copy: UiCopy;
   onOpen: (items: LightboxItem[], index: number) => void;
 }
 
@@ -56,8 +183,9 @@ const ImageThumb: React.FC<{
   src: string;
   alt: string;
   ariaLabel: string;
+  fullViewLabel: string;
   onOpen: () => void;
-}> = ({ src, alt, ariaLabel, onOpen }) => {
+}> = ({ src, alt, ariaLabel, fullViewLabel, onOpen }) => {
   const [tall, setTall] = useState(false);
   return (
     <button
@@ -79,7 +207,7 @@ const ImageThumb: React.FC<{
         {tall && (
           <span className="pointer-events-none absolute bottom-2 right-2 inline-flex items-center gap-1.5 rounded-pill border border-line bg-surface/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-accent">
             <FaExpand className="h-2.5 w-2.5" />
-            Full view
+            {fullViewLabel}
           </span>
         )}
       </span>
@@ -87,30 +215,81 @@ const ImageThumb: React.FC<{
   );
 };
 
+const ZOOM_LEVELS = [1, 1, 2] as const;
+
 const LightboxImage: React.FC<{
   src: string;
   alt: string;
-}> = ({ src, alt }) => {
-  const [tall, setTall] = useState(false);
+  copy: UiCopy;
+}> = ({ src, alt, copy }) => {
+  // 0 = fit to screen, 1 = actual size, 2 = 2x actual size.
+  const [zoom, setZoom] = useState(0);
+  const [natural, setNatural] = useState({ width: 0, height: 0 });
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const zoomed = zoom > 0 && natural.width > 0;
+
+  const cycleZoom = () => setZoom((value) => (value + 1) % 3);
+
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el || !zoomed) return;
+    el.scrollTop = 0;
+    el.scrollLeft = Math.max(0, (el.scrollWidth - el.clientWidth) / 2);
+  }, [zoom, zoomed]);
+
+  const zoomLabel = zoom === 0 ? copy.zoom : zoom === 1 ? "100%" : "200%";
+  const frameHeight = "64vh";
+
   return (
     <div
       onClick={(event) => event.stopPropagation()}
-      className={`flex w-full justify-center overflow-x-hidden rounded-card border border-line bg-surface ${
-        tall ? "overflow-y-auto" : ""
-      }`}
-      style={{ maxHeight: "68vh" }}
+      className="relative flex w-full justify-center"
     >
-      <img
-        src={imageUrl(src)}
-        alt={alt}
-        onLoad={(event) => setTall(isTallImage(event.currentTarget))}
-        className={
-          tall
-            ? "block h-auto w-auto max-w-full"
-            : "block h-auto w-auto max-w-full object-contain"
+      {zoomed ? (
+        <div
+          ref={scrollerRef}
+          className="w-full overflow-auto rounded-card border border-line bg-ink"
+          style={{ maxHeight: frameHeight }}
+        >
+          <img
+            src={imageUrl(src)}
+            alt={alt}
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              setNatural({ width: img.naturalWidth, height: img.naturalHeight });
+            }}
+            onClick={cycleZoom}
+            className="mx-auto block h-auto max-w-none cursor-zoom-out"
+            style={{
+              width: `${natural.width * ZOOM_LEVELS[zoom]}px`,
+            }}
+          />
+        </div>
+      ) : (
+        <img
+          src={imageUrl(src)}
+          alt={alt}
+          onLoad={(event) => {
+            const img = event.currentTarget;
+            setNatural({ width: img.naturalWidth, height: img.naturalHeight });
+          }}
+          onClick={cycleZoom}
+          className="block h-auto w-auto max-w-full cursor-zoom-in rounded-card border border-line bg-surface object-contain"
+          style={{ maxHeight: frameHeight }}
+        />
+      )}
+
+      <button
+        type="button"
+        onClick={cycleZoom}
+        aria-label={
+          zoomed ? copy.zoomLevel(zoomLabel) : copy.zoomImage
         }
-        style={tall ? undefined : { maxHeight: "68vh" }}
-      />
+        className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-pill border border-line bg-surface/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent hover:border-accent hover:text-white transition-colors"
+      >
+        <FaExpand className="h-3 w-3" />
+        {zoomLabel}
+      </button>
     </div>
   );
 };
@@ -118,6 +297,7 @@ const LightboxImage: React.FC<{
 const MilestoneGallery: React.FC<GalleryProps> = ({
   items,
   projectTitle,
+  copy,
   onOpen,
 }) => {
   const [expanded, setExpanded] = useState(false);
@@ -151,8 +331,13 @@ const MilestoneGallery: React.FC<GalleryProps> = ({
             >
               <ImageThumb
                 src={image.src}
-                alt={image.label || `${projectTitle} image ${index + 1}`}
-                ariaLabel={`Open ${image.label} image ${index + 1} of ${count}`}
+                alt={image.label || copy.galleryAlt(projectTitle, index)}
+                ariaLabel={copy.openGalleryImage(
+                  image.label,
+                  index,
+                  count
+                )}
+                fullViewLabel={copy.fullView}
                 onOpen={() =>
                   onOpen(
                     items.map((item) => ({
@@ -183,7 +368,7 @@ const MilestoneGallery: React.FC<GalleryProps> = ({
           onClick={() => setExpanded((value) => !value)}
           className="mt-4 inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent hover:border-accent/60 hover:text-white transition-colors"
         >
-          {expanded ? "Collapse sequence" : `Show all ${count} frames`}
+          {expanded ? copy.collapse : copy.showAll(count)}
         </button>
       )}
     </div>
@@ -191,15 +376,33 @@ const MilestoneGallery: React.FC<GalleryProps> = ({
 };
 
 const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
-  const milestones = project?.milestones ?? [];
+  const [locale, setLocale] = useState<Locale>("en");
   const [activeMilestone, setActiveMilestone] = useState<string>(
-    milestones[0]?.id ?? ""
+    project?.milestones[0]?.id ?? ""
   );
   const [lightbox, setLightbox] = useState<{
     items: LightboxItem[];
     index: number;
   } | null>(null);
   const touchStartX = useRef<number | null>(null);
+
+  const copy = COPY[locale];
+
+  const content = useMemo(() => {
+    if (!project) return null;
+    const translation = getProjectTranslation(project.slug, locale);
+    return {
+      tag: translation?.tag ?? project.tag,
+      description: translation?.description ?? project.description,
+      problem: translation?.problem ?? project.problem,
+      solution: translation?.solution ?? project.solution,
+      result: translation?.result ?? project.result,
+      notes: translation?.notes ?? project.notes,
+      milestones: translation?.milestones ?? project.milestones,
+    };
+  }, [project, locale]);
+
+  const milestones: Milestone[] = content?.milestones ?? [];
   const showcase = project?.showcase ?? [];
 
   // Lookup map: milestone image src -> label/caption for showcase sync.
@@ -216,6 +419,33 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
   const lightboxItems = lightbox?.items ?? [];
   const lightboxIndex = lightbox?.index ?? 0;
   const currentLightboxItem = lightbox ? lightboxItems[lightboxIndex] : null;
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (saved === "en" || saved === "id") setLocale(saved);
+    } catch {
+      // Ignore storage access errors.
+    }
+  }, []);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.lang;
+    root.lang = locale;
+    return () => {
+      root.lang = previous;
+    };
+  }, [locale]);
+
+  const changeLocale = (next: Locale) => {
+    setLocale(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage access errors.
+    }
+  };
 
   const openLightbox = (items: LightboxItem[], index: number) => {
     if (items.length === 0) return;
@@ -288,20 +518,20 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lightbox]);
 
-  if (!project) {
+  if (!project || !content) {
     return (
       <MainLayout>
         <section className="bg-ink pt-32 pb-20 md:pb-28">
           <div className="max-w-5xl mx-auto px-6">
             <h1 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
-              Project not found
+              {COPY[locale].notFoundTitle}
             </h1>
             <Link
               href="/#work"
               className="mt-6 inline-flex items-center gap-2 text-sm text-accent hover:text-white transition-colors"
             >
               <FaArrowLeft className="w-3 h-3" />
-              Back to work
+              {COPY[locale].back}
             </Link>
           </div>
         </section>
@@ -310,18 +540,18 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
   }
 
   const metaItems = [
-    { label: "Role", value: project.meta.role },
-    { label: "Platform", value: project.meta.platform },
-    { label: "Year", value: project.meta.year },
-    { label: "Team", value: project.meta.team },
-    { label: "Status", value: project.meta.status },
+    { label: copy.role, value: project.meta.role },
+    { label: copy.platform, value: project.meta.platform },
+    { label: copy.year, value: project.meta.year },
+    { label: copy.team, value: project.meta.team },
+    { label: copy.status, value: project.meta.status },
   ];
 
   const summaryRows = [
-    { label: "Problem", text: project.problem },
-    { label: "Solution", text: project.solution },
-    { label: "Result", text: project.result },
-    { label: "Note", text: project.notes },
+    { label: copy.problem, text: content.problem },
+    { label: copy.solution, text: content.solution },
+    { label: copy.result, text: content.result },
+    { label: copy.note, text: content.notes },
   ];
 
   const showcaseItems: LightboxItem[] = showcase.map((src) => {
@@ -333,24 +563,60 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
     <MainLayout>
       <section className="bg-ink pt-32 pb-20 md:pb-28">
         <div className="max-w-5xl mx-auto px-6">
-          <Link
-            href="/#work"
-            className="inline-flex items-center gap-2 text-sm text-muted hover:text-white transition-colors"
-          >
-            <FaArrowLeft className="w-3 h-3" />
-            Back to work
-          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              href="/#work"
+              className="inline-flex items-center gap-2 text-sm text-muted hover:text-white transition-colors"
+            >
+              <FaArrowLeft className="w-3 h-3" />
+              {copy.back}
+            </Link>
+
+            {/* Language switch */}
+            <div
+              role="group"
+              aria-label={copy.language}
+              className="inline-flex shrink-0 items-center rounded-pill border border-line bg-surface p-1"
+            >
+              <button
+                type="button"
+                onClick={() => changeLocale("en")}
+                aria-pressed={locale === "en"}
+                aria-label={copy.readInEnglish}
+                className={`rounded-pill px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  locale === "en"
+                    ? "bg-accent text-white"
+                    : "text-muted hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => changeLocale("id")}
+                aria-pressed={locale === "id"}
+                aria-label={copy.readInIndonesian}
+                className={`rounded-pill px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                  locale === "id"
+                    ? "bg-accent text-white"
+                    : "text-muted hover:text-white"
+                }`}
+              >
+                ID
+              </button>
+            </div>
+          </div>
 
           {/* Title */}
           <Reveal className="mt-8">
             <span className="inline-block text-xs border border-accent/40 text-accent bg-accent/10 px-3 py-1 rounded-pill">
-              {project.tag}
+              {content.tag}
             </span>
             <h1 className="mt-4 font-heading text-4xl md:text-6xl font-semibold tracking-tight text-white">
               {project.title}
             </h1>
             <p className="mt-5 max-w-2xl text-base md:text-lg text-[#c7c7c7] leading-relaxed">
-              {project.description}
+              {content.description}
             </p>
           </Reveal>
 
@@ -368,7 +634,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
             ))}
             <div className="p-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-                Product Link
+                {copy.productLink}
               </p>
               <div className="mt-1.5 text-sm md:text-base">
                 {project.meta.productLink ? (
@@ -378,11 +644,11 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-accent hover:text-white transition-colors"
                   >
-                    Visit product
+                    {copy.visitProduct}
                     <FaArrowUpRightFromSquare className="w-3 h-3" />
                   </a>
                 ) : (
-                  <span className="text-muted">Not published yet</span>
+                  <span className="text-muted">{copy.notPublished}</span>
                 )}
               </div>
             </div>
@@ -406,9 +672,9 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
           </Reveal>
 
           {/* Showcase */}
-          <Reveal className="mt-16">
+          <div className="mt-16">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-5">
-              Showcase
+              {copy.showcase}
             </p>
             <div
               className={`grid gap-5 ${
@@ -434,12 +700,13 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                     <figure className="rounded-card border border-line bg-surface overflow-hidden">
                       <ImageThumb
                         src={src}
-                        alt={meta?.label || `${project.title} Showcase`}
+                        alt={meta?.label || copy.showcaseAlt(project.title)}
                         ariaLabel={
                           meta?.label
-                            ? `Open ${meta.label}`
-                            : `Open ${project.title} showcase image ${index + 1}`
+                            ? copy.openImage(meta.label)
+                            : copy.openShowcase(project.title, index)
                         }
+                        fullViewLabel={copy.fullView}
                         onOpen={() => openLightbox(showcaseItems, index)}
                       />
                       {meta && (
@@ -457,16 +724,16 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                 );
               })}
             </div>
-          </Reveal>
+          </div>
 
           {/* Milestones */}
           <div className="mt-20 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-10 md:gap-14">
             <aside className="md:sticky md:top-28 self-start">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-4">
-                Milestones
+                {copy.milestones}
               </p>
               <ol className="space-y-1 border-l border-line">
-                {project.milestones.map((m, i) => (
+                {content.milestones.map((m, i) => (
                   <li key={m.id}>
                     <a
                       href={`#${m.id}`}
@@ -492,7 +759,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
             </aside>
 
             <div className="space-y-12">
-              {project.milestones.map((m, i) => (
+              {content.milestones.map((m, i) => (
                 <Reveal key={m.id}>
                   <div
                     id={m.id}
@@ -511,6 +778,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                       <MilestoneGallery
                         items={m.images}
                         projectTitle={project.title}
+                        copy={copy}
                         onOpen={openLightbox}
                       />
                     )}
@@ -524,7 +792,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
           {nextProject && (
           <Reveal className="mt-20 border-t border-line pt-10">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted mb-4">
-              Next project
+              {copy.nextProject}
             </p>
             <Link
               href={`/work/${nextProject.slug}`}
@@ -534,7 +802,10 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                 <p className="font-heading text-xl md:text-2xl font-semibold text-white">
                   {nextProject.title}
                 </p>
-                <p className="mt-1 text-sm text-muted">{nextProject.tag}</p>
+                <p className="mt-1 text-sm text-muted">
+                  {getProjectTranslation(nextProject.slug, locale)?.tag ??
+                    nextProject.tag}
+                </p>
               </div>
               <FaArrowRight className="w-5 h-5 text-muted group-hover:text-accent group-hover:translate-x-1 transition-all" />
             </Link>
@@ -548,7 +819,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${project.title} image preview`}
+          aria-label={copy.imagePreview(project.title)}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm px-4 py-16"
           onClick={closeLightbox}
           onTouchStart={(event) => {
@@ -567,7 +838,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
           <button
             type="button"
             onClick={closeLightbox}
-            aria-label="Close gallery"
+            aria-label={copy.closeGallery}
             className="absolute right-5 top-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-white hover:border-accent hover:text-accent transition-colors"
           >
             <FaXmark className="w-4 h-4" />
@@ -580,7 +851,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                 event.stopPropagation();
                 showPrevImage();
               }}
-              aria-label="Previous image"
+              aria-label={copy.previousImage}
               className="absolute left-3 md:left-6 z-10 inline-flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full border border-line bg-surface/90 text-white hover:border-accent hover:text-accent transition-colors"
             >
               <FaChevronLeft className="w-4 h-4" />
@@ -593,8 +864,9 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
               src={currentLightboxItem.src}
               alt={
                 currentLightboxItem.label ||
-                `${project.title} image ${lightboxIndex + 1}`
+                copy.galleryAlt(project.title, lightboxIndex)
               }
+              copy={copy}
             />
 
             {(currentLightboxItem.label || currentLightboxItem.caption) && (
@@ -623,7 +895,7 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
                 event.stopPropagation();
                 showNextImage();
               }}
-              aria-label="Next image"
+              aria-label={copy.nextImage}
               className="absolute right-3 md:right-6 z-10 inline-flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-full border border-line bg-surface/90 text-white hover:border-accent hover:text-accent transition-colors"
             >
               <FaChevronRight className="w-4 h-4" />
