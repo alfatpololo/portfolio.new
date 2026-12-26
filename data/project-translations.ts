@@ -992,6 +992,254 @@ export const projectTranslations: Record<string, ProjectTranslation> = {
       },
     ],
   },
+  "food-app": {
+    tag: "Pengajaran UI/UX · Design System",
+    description:
+      "Studi kasus pengajaran Food App untuk pembelajar dengan literasi desain rendah: dasar user flow dan state lebih dahulu, lalu design system bersama, sebelum masuk ke seluruh layar aplikasi.",
+    problem:
+      "Pembelajar dengan literasi desain rendah cenderung menilai desain dari seberapa selesai tampilan sebuah layar. Mereka memilih font dan warna sebelum bisa menjelaskan untuk apa layar tersebut, state apa yang dibutuhkan, atau apa yang terjadi saat kata sandi tidak cocok. Memulai dari alur akun Food App — login, register, lupa kata sandi, cek kotak masuk, OTP, kata sandi baru beserta state error, dan reset berhasil — memberi mereka alur kecil yang familier, dengan tugas yang jelas di setiap layar dan langkah berikutnya yang terlihat.",
+    solution:
+      "Saya membagi pengajaran menjadi tiga lapisan. Pertama, user flow dan state: setiap layar akun dijelaskan melalui tujuan, input, state error dan sukses, serta layar yang dituju berikutnya. Kedua, blok dasar design system: board Typography menetapkan Poppins dalam 12 tingkat dengan empat ketebalan; board Colors menetapkan ramp Primary, Gray, Warning, Danger, dan Success dari 50 hingga 950; Icons mengelompokkan ikon bold, outline, dan sosial; Button Components menampilkan matriks tombol; Other Components mencakup input field, search bar, switch, checkbox, radio button, OTP input, header page, navbar, keyboard, dan status bar. Ketiga, layar Food App menerapkan komponen tersebut di alur penemuan, daftar restoran, detail hidangan, keranjang, checkout, bottom sheet alamat, pembayaran, dan voucher, payment success, pelacakan pesanan, serta profil.",
+    result:
+      "Rangkaian akhir mencakup seluruh perjalanan Food App — splash dan onboarding, autentikasi dan pemulihan kata sandi, home dan discover, kategori dan favorit, daftar restoran dan detail hidangan, keranjang, checkout dengan bottom sheet, payment success, daftar dan pelacakan pesanan, serta edit profil. Bagi pembelajar, urutan ini menunjukkan bagaimana aturan tipografi, warna, ikon, dan komponen yang sama terbawa di seluruh layar. Layar memakai gambar makanan placeholder dan copy contoh sebagai bahan ajar, sehingga fokus tetap pada struktur dan konsistensi, bukan konten akhir.",
+    notes:
+      "Studi kasus pengajaran untuk pembelajar dengan literasi desain rendah. Seluruh 32 berkas di public/Food app disertakan: lima board design system dan 27 layar aplikasi mobile (frame 393 × 852). Layar memakai gambar makanan placeholder dan data contoh (Josephin, Warung Mak Beng, voucher weekendsale25, tanggal pesanan tahun 2024) sebagai konten latihan. Nama program, jumlah peserta, tanggal, dan capaian pembelajar tidak terdokumentasi di berkas.",
+    milestones: [
+      {
+        id: "context",
+        title: "Konteks — Food App sebagai Bahan Ajar",
+        body: "Saya mengajar pembelajar yang baru mengenal desain, jadi Food App harus terasa familier sebelum menjadi latihan desain. Berkas pertama di folder adalah layar pembuka: splashscreen, tempat identitas merek dan state memuat ditetapkan, serta dua halaman onboarding yang memperkenalkan aplikasi dan fokus makanan Indonesia. Ini memberi pembelajar pelajaran pertama — sebuah layar punya tujuan dan langkah berikutnya — tanpa polesan visual yang menutupi maksudnya.",
+        images: [
+          {
+            src: "/Food app/Splashscreen.svg",
+            label: "Splashscreen — Identitas & State Memuat",
+            caption:
+              "Frame pertama: wordmark Food App dan satu progress bar. Pembelajar memakainya untuk melihat bagaimana state memuat ditangani sebelum aplikasi atau konten siap.",
+          },
+          {
+            src: "/Food app/Onboarding 1.svg",
+            label: "Onboarding 1 — Selamat Datang di Food App",
+            caption:
+              "Halaman onboarding pertama dengan foto mangkuk makanan, teks 'Bring the taste of Indonesian food right to your doorstep!', indikator tiga titik, dan tombol Next. Halaman ini menyampaikan nilai aplikasi dalam satu kalimat dan satu aksi.",
+          },
+          {
+            src: "/Food app/Onboarding 2.svg",
+            label: "Onboarding 2 — Jelajahi Keistimewaan Kuliner Indonesia",
+            caption:
+              "Halaman onboarding kedua yang memperkenalkan 'Explore Indonesian Specialties' dan teks 'Discover a variety of delicious and authentic dishes that will pamper your tongue', ditutup tombol 'Let's get started!' untuk masuk ke aplikasi.",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Masalah — Pembelajar Ingin Layar Final Sebelum Memahami Flow & State",
+        body: "Hambatan utama bukan selera visual, melainkan kebiasaan langsung melompat ke layar final. Pemula sering belum bisa menjelaskan untuk apa sebuah layar, apa yang terjadi saat input salah, atau ke mana pengguna pergi setelahnya. Saya memakai alur akun sebagai contoh kerja pertama karena semua orang pernah login. Setiap layar kecil, langkahnya tersambung satu arah, dan state error maupun sukses tampil jelas.",
+        images: [
+          {
+            src: "/Food app/Login.svg",
+            label: "Login — Pintu Masuk Utama",
+            caption:
+              "Layar Login Account dengan field email dan kata sandi, tombol utama Login, opsi masuk dengan Google, Apple, dan Facebook, serta tautan ke Register. Layar ini menunjukkan bagaimana satu layar memuat aksi utama, opsi sekunder, dan tautan silang.",
+          },
+          {
+            src: "/Food app/Register.svg",
+            label: "Register — Membuat Akun",
+            caption:
+              "Layar Register Account dengan field email dan kata sandi, daftar masuk sosial yang sama, dan catatan syarat di bagian bawah. Pembelajar membandingkannya dengan Login untuk melihat apa yang tetap sama dan apa yang berubah.",
+          },
+          {
+            src: "/Food app/Forgot Password.svg",
+            label: "Lupa Kata Sandi — State Input Email",
+            caption:
+              "Layar Forgot your password? dengan satu field email dalam state fokus dan tombol Send Email di bagian bawah. Contoh layar yang menghapus semua hal yang tidak diperlukan untuk satu tugas.",
+          },
+          {
+            src: "/Food app/Link Forgot Password.svg",
+            label: "Cek Kotak Masuk — Kejelasan Langkah Berikutnya",
+            caption:
+              "Layar konfirmasi kotak masuk dengan alamat email tersamar, tombol Re-send Email dan Call Center. Pembelajar melihat bagaimana state selesai menjelaskan apa yang terjadi berikutnya, bukan membiarkan pengguna di jalan buntu.",
+          },
+          {
+            src: "/Food app/OTP Verification.svg",
+            label: "Verifikasi OTP — Input Kode & Timer",
+            caption:
+              "Layar Verification dengan enam kotak OTP, hitung mundur 00:59, aksi Verify dan Resend OTP, serta keyboard angka. Layar ini menunjukkan bagaimana field, timer, dan aksi cadangan tetap berada dalam satu tampilan.",
+          },
+          {
+            src: "/Food app/New Password.svg",
+            label: "Kata Sandi Baru — State Error dalam Konteks",
+            caption:
+              "Layar Create new password dengan pesan error inline, 'The password confirmation doesn't match!', di bawah field konfirmasi. Ini state yang paling sering dilewati pembelajar: layar menjelaskan kesalahan dan menjaga pengguna tetap di jalur yang sama.",
+          },
+          {
+            src: "/Food app/Reset Password Success.svg",
+            label: "Reset Berhasil — Konfirmasi Selesai",
+            caption:
+              "Layar sukses dengan ilustrasi jempol, konfirmasi singkat, dan satu tombol Go to Login. Alur ditutup dengan satu rute yang jelas kembali ke awal.",
+          },
+        ],
+      },
+      {
+        id: "design-decision",
+        title: "Keputusan Desain — Mengajarkan Konsistensi Lewat Dasar Design System",
+        body: "Sebelum pembelajar membuka satu layar aplikasi pun, mereka menyusun komponen yang membuat layar saling sepakat. Lima board di tahap ini bergerak dari pilihan paling dasar ke yang paling kompleks: tipografi, warna, ikon, tombol, lalu komponen form dan navigasi lainnya. Setiap board menyebut aturannya — skala tipografi 12 tingkat, ramp warna dengan langkah bernomor dan nilai hex, lebar dan gaya tombol, varian input dan error — sehingga pembelajar dapat menunjuk aturan, bukan menebak arti 'konsisten'. Tema utamanya adalah penggunaan ulang: matriks tombol dan state input yang sama kembali muncul di setiap layar berikutnya.",
+        images: [
+          {
+            src: "/Food app/1. Typography.svg",
+            label: "Tipografi — Skala Huruf Poppins",
+            caption:
+              "Board Typography dengan Poppins, memuat Display xl, Display lg, h1–h5, Body text 1–4, dan Micro. Setiap tingkat mencantumkan font size, line height, dan tracking, ditampilkan dalam Regular, Medium, Semi-Bold, dan Bold.",
+          },
+          {
+            src: "/Food app/2. Colors.svg",
+            label: "Warna — Lima Ramp, 11 Langkah",
+            caption:
+              "Board warna dengan ramp Primary, Gray, Warning, Danger, dan Success dari 50 hingga 950; setiap swatch diberi label langkah dan nilai hex. Pembelajar memilih peran dan langkah, bukan menciptakan warna baru di tiap layar.",
+          },
+          {
+            src: "/Food app/3. Icons.svg",
+            label: "Ikon — Bold, Outline & Sosial",
+            caption:
+              "Board ikon yang terbagi menjadi Bold Icons, Outline Icons, dan Social Media Icons (Google, Facebook, Apple). Ikon dikelompokkan berdasarkan penggunaan agar pembelajar tahu gaya mana yang cocok untuk navigasi, aksi, dan tombol masuk.",
+          },
+          {
+            src: "/Food app/4. Button Components.svg",
+            label: "Button Components — Matriks Varian & Tombol Sosial",
+            caption:
+              "Matriks tombol dengan beberapa lebar dan gaya filled, outlined, serta icon-only dalam warna utama, ditambah daftar Social Media Buttons (Register with Email, Google, Apple, Facebook). Pembelajar melihat bahwa tombol adalah kumpulan varian, bukan satu gambar.",
+          },
+          {
+            src: "/Food app/5. Other Components.svg",
+            label: "Other Components — Input, Navigasi & Keyboard",
+            caption:
+              "Komponen lain dalam satu board: Input Field dan Search Bar dengan state default, fokus, terisi, dan error; Switch, Checkbox, Radio Button, Navbar dengan state aktif, Header Page, Keyboard, Status Bar & Home Indicator, serta OTP Input Field.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Desain Akhir — Menerapkan Sistem ke Layar Food App",
+        body: "Setelah dasar selesai, langkah berikutnya mengubah aturan menjadi layar nyata. Alur penemuan menjadi bahan ajar yang baik karena polanya berulang: search bar, kartu makanan berisi gambar, nama, rating, harga, dan diskon, chip kategori, serta navbar bawah yang menandai tab aktif. Pembelajar melihat kembali board Typography, Colors, Icons, dan Other Components dalam konteks, lalu dapat melacak setiap kartu makanan kembali ke sistem, bukan menganggapnya gambar sekali pakai.",
+        images: [
+          {
+            src: "/Food app/Home.svg",
+            label: "Home — Hero, Search & Rekomendasi",
+            caption:
+              "Layar Home dengan hero 'Grab Our Exclusive Food Discounts Now!', search bar, chip kategori Rice, Snacks, Drinks, dan More, baris kartu makanan Recommended For You dan Near You, serta navbar bawah dengan tab Home aktif.",
+          },
+          {
+            src: "/Food app/Discover.svg",
+            label: "Discover — Search, Top Rated & Restoran",
+            caption:
+              "Layar Discover dengan field pencarian, banner 'Order your favorite food!' berisi informasi diskon, kartu Top Rated Food, dan baris Restaurants, memakai pola kartu dan navbar yang sama dengan Home.",
+          },
+          {
+            src: "/Food app/Categories.svg",
+            label: "Categories — Daftar Rice",
+            caption:
+              "Daftar kategori Rice: grid dua kolom berisi kartu makanan dengan gambar placeholder, nama, restoran, rating, harga, dan harga diskon. Pembelajar melihat bagaimana satu varian kartu diulang untuk membangun satu layar penuh.",
+          },
+          {
+            src: "/Food app/Favorite.svg",
+            label: "Favorite — Grid Makanan Tersimpan",
+            caption:
+              "Layar Favorite dengan search bar dan grid kartu makanan yang sama, diterapkan pada hidangan tersimpan. Ini menunjukkan bahwa layar baru dapat disusun dari komponen yang sudah ada, bukan tata letak baru.",
+          },
+          {
+            src: "/Food app/List Restaurants.svg",
+            label: "Restaurants — Near You & All Restaurants",
+            caption:
+              "Daftar Restaurants dengan search bar, kartu Near You mendatar berisi jarak dan rating, serta daftar All Restaurants dengan lokasi, rating, dan jarak. Bagian ini mengajarkan perbedaan antara menjelajah berdasarkan hidangan dan berdasarkan tempat.",
+          },
+          {
+            src: "/Food app/Detail Restaurants.svg",
+            label: "Detail Restoran — Menu Warung Mak Beng",
+            caption:
+              "Layar detail restoran Warung Mak Beng dengan area hero, chip kategori (All Menu, Rice, Drinks, Snacks, Bundle), baris menu dengan tombol Add, dan aksi Buy Now. Layar ini menunjukkan bagaimana menu memungkinkan pengguna menambah item tanpa meninggalkan halaman restoran.",
+          },
+          {
+            src: "/Food app/Detail Food.svg",
+            label: "Detail Makanan — Nasi Rames",
+            caption:
+              "Layar detail Nasi Rames dengan foto makanan, rating, harga, deskripsi, stepper jumlah, dan tombol Buy Now. Pembelajar melacak bagaimana kontrol jumlah dari Other Components menjadi titik keputusan yang berfungsi.",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Hasil — Perjalanan Pesanan Lengkap & Output Akhir Pengajaran",
+        body: "Kelompok terakhir menampilkan layar tempat keputusan membawa konsekuensi: pemilihan di keranjang, checkout, bottom sheet untuk alamat, pembayaran, dan voucher, payment success, pelacakan pesanan, serta area profil. Layar-layar ini membuktikan bahwa aturan sebelumnya bertahan — tombol, state input, kartu, dan navbar yang sama muncul di kondisi yang lebih menuntut, dengan harga, linimasa status, dan pilihan. Bagi pembelajar, rangkaian ini menutup lingkaran antara design system dan alur produk yang berjalan, sekaligus menjadi referensi realistis tentang banyaknya state yang dibawa satu fitur.",
+        images: [
+          {
+            src: "/Food app/List Cart.svg",
+            label: "My Cart — Pemilihan Item & Jumlah",
+            caption:
+              "Layar My Cart dengan checkbox, stepper jumlah, harga item, nilai Total, dan tombol Checkout. Layar ini menunjukkan bagaimana pilihan, harga, dan aksi utama berada di satu tempat.",
+          },
+          {
+            src: "/Food app/Detail Checkout.svg",
+            label: "Checkout — Alamat, Offer, Pembayaran & Ringkasan",
+            caption:
+              "Layar Checkout dengan kartu alamat pengiriman, daftar item, field catatan, baris Use Offer dan Payment Method, serta ringkasan harga yang berakhir di $11.25 dengan tombol Checkout. Pilihan voucher, alamat, dan pembayaran tampil sebagai baris yang dapat dibuka ke bottom sheet.",
+          },
+          {
+            src: "/Food app/Bottomsheet Change Address 1.svg",
+            label: "Bottom Sheet — Pilih Alamat Pengiriman",
+            caption:
+              "Bottom sheet Select Delivery Address di atas layar Checkout yang diredupkan: alamat saat ini ditandai, alamat lain mengikuti dengan tombol Edit Address, lalu Add Delivery Address dan Confirm Delivery Address menutup sheet. Mengajarkan keputusan berlapis yang tetap memperlihatkan halaman di bawahnya.",
+          },
+          {
+            src: "/Food app/Bottomsheet Payment Method 3.svg",
+            label: "Bottom Sheet — Pilih Metode Pembayaran",
+            caption:
+              "Bottom sheet Select Payment Method dengan opsi CASH, BANK TRANSFER, dan DEBIT CARD, metode terpilih ditandai centang, serta aksi Add Payment Method dan Confirm Payment Method.",
+          },
+          {
+            src: "/Food app/Bottomsheet Voucher 2.svg",
+            label: "Bottom Sheet — Use Offer",
+            caption:
+              "Bottom sheet Use Offer dengan field pencarian voucher, daftar penawaran weekendsale25 (diskon 25% hingga $4, berlaku sampai 26 Agustus 2024), dan tombol Apply Offer. Pembelajar melihat bagaimana item daftar yang berulang dipasangkan dengan satu aksi yang jelas.",
+          },
+          {
+            src: "/Food app/Payment Success.svg",
+            label: "Payment Success — Konfirmasi Pesanan",
+            caption:
+              "Layar Payment Success dengan ilustrasi centang dan pesan bahwa pesanan berhasil dibuat dan akan segera disiapkan. State selesai yang sederhana tanpa elemen berlebih.",
+          },
+          {
+            src: "/Food app/Food Order.svg",
+            label: "Food Order — Riwayat Pesanan & Badge Status",
+            caption:
+              "Daftar pesanan dengan filter Date dan Status, bagian Today, badge status (Order is being delivered, Completed), jumlah item, harga, dan tautan Detail, ditambah navbar bawah dengan tab Food Order aktif.",
+          },
+          {
+            src: "/Food app/Detail Food Order.svg",
+            label: "Detail Food Order — Peta, Linimasa & Rincian",
+            caption:
+              "Layar detail pesanan dengan peta rute, linimasa status empat langkah (diterima dan diproses, sedang dikemas, diantar, diterima), tanggal, invoice, metode pembayaran, driver, alamat pengiriman, item, dan total. Layar dengan informasi terpadat dalam rangkaian ini, dibangun dari sistem tipografi dan spacing yang sama.",
+          },
+          {
+            src: "/Food app/Profile.svg",
+            label: "Profile — Menu Akun",
+            caption:
+              "Layar Profile dengan nama dan email pengguna, menu Notifications, Edit Profile, Payment, Settings, Help Center, Privacy Policy, dan Logout, serta navbar bawah dengan tab Profile aktif.",
+          },
+          {
+            src: "/Food app/Edit Profile.svg",
+            label: "Edit Profile — State Form",
+            caption:
+              "Layar Edit Profile dengan avatar, field Full Name, Email, dan Phone Number, serta tombol Save Changes dan Cancel. Menunjukkan bagaimana komponen input dan varian tombol bergabung menjadi form standar.",
+          },
+        ],
+      },
+      {
+        id: "reflection",
+        title: "Refleksi",
+        body: "Mengajarkan desain kepada pembelajar dengan literasi desain rendah sebagian besar adalah soal urutan. Food App berhasil sebagai studi kasus karena setiap lapisan bisa diperkenalkan sendiri-sendiri — flow dulu, lalu komponen sistem, lalu layar — dan setiap lapisan baru memakai kembali sesuatu yang sudah dipelajari. Menyederhanakan pelajaran bukan berarti menurunkan standar: layar tetap memuat state error, bingkai gambar placeholder, bottom sheet, dan detail pesanan yang padat. Yang akan saya perbaiki berikutnya adalah menampilkan berkas kerja di balik board ini (komponen, variant, dan auto layout di Figma) bersama hasil ekspornya, agar pembelajar melihat bagaimana sistem disusun, bukan hanya hasilnya. Saya juga akan menambah latihan yang meminta pembelajar memperluas aplikasi dengan layar baru hanya dari komponen yang sudah ada, untuk menguji apakah aturannya cukup jelas untuk diterapkan tanpa bantuan.",
+        images: [],
+      },
+    ],
+  },
 };
 
 export function getProjectTranslation(

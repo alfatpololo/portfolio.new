@@ -1266,6 +1266,309 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "food-app",
+    title: "Food App",
+    tag: "UI/UX Teaching · Design System",
+    description:
+      "A Food App teaching case for learners with low design literacy: user flow and screen states first, then a shared design system, then the full app screens.",
+    imgSrc: "/Food app/Home.svg",
+    overview:
+      "I used a Food App as the teaching case for learners who are new to design. Instead of opening with finished mockups, the lessons move in order: what each screen needs to do and how states connect, then the shared pieces that keep screens consistent — a Poppins type scale, color ramps, icons, button variants, inputs and navigation — and only then the full browsing, cart, checkout and order-tracking screens. This entry collects the 32 files in the folder, from the five design system boards to the 27 app screens.",
+    highlights: [
+      "Lesson sequence that starts with user flow and screen states instead of polished visuals",
+      "Poppins type scale across 12 levels, each shown with four weights plus size, line height and tracking",
+      "Five color ramps — Primary, Gray, Warning, Danger, Success — with 11 steps each (50 to 950)",
+      "Button component matrix across filled, outlined and icon-only styles, plus social sign-in buttons",
+      "Form and navigation pieces: input states, search bar, switch, checkbox, radio, OTP field, bottom navbar and keyboard",
+      "Shopping journey from onboarding and password recovery to cart, checkout, bottom sheets, payment success and order tracking",
+    ],
+    meta: {
+      role: "UI/UX Instructor & Mentor",
+      platform: "Mobile App",
+      year: "2024",
+      team: "Solo Instructor",
+      status: "Completed",
+      productLink: "",
+    },
+    problem:
+      "Learners with low design literacy tend to judge design by how finished a screen looks. They pick fonts and colors before they can explain what a screen is for, which states it needs, or what happens when a password does not match. Starting with the Food App's account flow — login, register, forgot password, mailbox check, OTP, new password with its error state, and reset success — gave them a small, familiar flow where every screen has a clear job and a visible next step.",
+    solution:
+      "I split the teaching into three layers. First, user flow and states: each account screen is explained through its purpose, its inputs, its error and success states, and the screen it leads to. Second, design system building blocks: the Typography board defines Poppins across 12 levels with four weights; the Colors board sets Primary, Gray, Warning, Danger and Success ramps from 50 to 950; Icons groups bold, outline and social marks; Button Components shows the button matrix; Other Components covers input fields, search bar, switch, checkbox, radio button, OTP input, header page, navbar, keyboard and status bar. Third, the Food App screens apply those pieces across discovery, restaurant lists, dish detail, cart, checkout, the address, payment and voucher bottom sheets, payment success, order tracking and profile.",
+    result:
+      "The finished set covers the full Food App journey — splash and onboarding, authentication and password recovery, home and discovery, categories and favorites, restaurant and dish detail, cart, checkout with bottom sheets, payment success, order list and tracking, and profile editing. For learners, the sequence shows how a small set of type, color, icon and component rules carries through every screen. The screens use placeholder food imagery and sample copy as teaching content, so the focus stays on structure and consistency rather than final content.",
+    notes:
+      "Teaching case study for learners with low design literacy. All 32 files in public/Food app are included: five design system boards and 27 mobile app screens (393 × 852 frames). Screens use placeholder food imagery and sample data (Josephin, Warung Mak Beng, voucher weekendsale25, order dates in 2024) as exercise content. No program name, class size, dates or learner outcomes are documented in the files.",
+    showcase: [
+      "/Food app/Splashscreen.svg",
+      "/Food app/Onboarding 1.svg",
+      "/Food app/Onboarding 2.svg",
+      "/Food app/Login.svg",
+      "/Food app/Register.svg",
+      "/Food app/Forgot Password.svg",
+      "/Food app/Link Forgot Password.svg",
+      "/Food app/OTP Verification.svg",
+      "/Food app/New Password.svg",
+      "/Food app/Reset Password Success.svg",
+      "/Food app/1. Typography.svg",
+      "/Food app/2. Colors.svg",
+      "/Food app/3. Icons.svg",
+      "/Food app/4. Button Components.svg",
+      "/Food app/5. Other Components.svg",
+      "/Food app/Home.svg",
+      "/Food app/Discover.svg",
+      "/Food app/Categories.svg",
+      "/Food app/Favorite.svg",
+      "/Food app/List Restaurants.svg",
+      "/Food app/Detail Restaurants.svg",
+      "/Food app/Detail Food.svg",
+      "/Food app/List Cart.svg",
+      "/Food app/Detail Checkout.svg",
+      "/Food app/Bottomsheet Change Address 1.svg",
+      "/Food app/Bottomsheet Payment Method 3.svg",
+      "/Food app/Bottomsheet Voucher 2.svg",
+      "/Food app/Payment Success.svg",
+      "/Food app/Food Order.svg",
+      "/Food app/Detail Food Order.svg",
+      "/Food app/Profile.svg",
+      "/Food app/Edit Profile.svg",
+    ],
+    milestones: [
+      {
+        id: "context",
+        title: "Context — A Food App as a Teaching Case",
+        body: "I teach learners who are new to design, so the Food App had to feel familiar before it became a design exercise. The first files in the folder are the launch screens: the splash screen, where the brand and loading state are set, and the two onboarding pages that introduce the app and its Indonesian food focus. These give a beginner the first lesson — a screen has a purpose and a next step — without visual polish hiding that purpose.",
+        images: [
+          {
+            src: "/Food app/Splashscreen.svg",
+            label: "Splashscreen — Brand & Loading State",
+            caption:
+              "The entry frame: the Food App wordmark and a single progress bar. Learners use it to see how a loading state is handled before the app or its content is ready.",
+          },
+          {
+            src: "/Food app/Onboarding 1.svg",
+            label: "Onboarding 1 — Welcome to Food App",
+            caption:
+              "First onboarding page with a food bowl photo, the line 'Bring the taste of Indonesian food right to your doorstep!', a three-dot page indicator and a Next button. It states the app's value in one sentence and one action.",
+          },
+          {
+            src: "/Food app/Onboarding 2.svg",
+            label: "Onboarding 2 — Explore Indonesian Specialties",
+            caption:
+              "Second onboarding page introducing 'Explore Indonesian Specialties' and the line 'Discover a variety of delicious and authentic dishes that will pamper your tongue', ending with 'Let's get started!' to enter the app.",
+          },
+        ],
+      },
+      {
+        id: "problem",
+        title: "Problem — Learners Want Final Screens Before Flow & States",
+        body: "The main obstacle is not visual taste — it is the habit of jumping straight to the final screen. Beginners often cannot say what a screen is for, what happens when input is wrong, or where the user goes next. I used the account flow as the first working example because everyone has logged in somewhere. Each screen is small, the steps connect in one direction, and error and success states appear in plain sight.",
+        images: [
+          {
+            src: "/Food app/Login.svg",
+            label: "Login — Primary Entry",
+            caption:
+              "Login Account screen with email and password fields, a primary Login button, Google, Apple and Facebook sign-in options, and a link to Register. It shows learners how one screen carries a primary action, secondary options and a cross-link.",
+          },
+          {
+            src: "/Food app/Register.svg",
+            label: "Register — Creating an Account",
+            caption:
+              "Register Account screen with email and password fields, the same social sign-in list, and the terms note at the bottom. Learners compare it with Login to see what stays the same and what changes.",
+          },
+          {
+            src: "/Food app/Forgot Password.svg",
+            label: "Forgot Password — Email Input State",
+            caption:
+              "Forgot your password? screen with one email field in focus and a Send Email button at the bottom. It is an example of removing everything that is not needed for a single task.",
+          },
+          {
+            src: "/Food app/Link Forgot Password.svg",
+            label: "Check Your Mailbox — Next-Step Clarity",
+            caption:
+              "Mailbox confirmation screen with a masked email address, Re-send Email and Call Center buttons. Learners see how a completion state explains what happens next instead of leaving the user at a dead end.",
+          },
+          {
+            src: "/Food app/OTP Verification.svg",
+            label: "OTP Verification — Code Input & Timer",
+            caption:
+              "Verification screen with six OTP boxes, a 00:59 countdown, Verify and Resend OTP actions, and the numeric keyboard. It shows how a field, its timer and its fallback action stay in one view.",
+          },
+          {
+            src: "/Food app/New Password.svg",
+            label: "New Password — Error State in Context",
+            caption:
+              "Create new password screen with an inline error message, 'The password confirmation doesn't match!', under the confirmation field. This is the state learners most often skip: the screen explains the error and keeps the user on the same path.",
+          },
+          {
+            src: "/Food app/Reset Password Success.svg",
+            label: "Reset Password Success — Confirmed Completion",
+            caption:
+              "Success screen with a thumbs-up illustration, a short confirmation and one Go to Login button. It closes the flow with a single, clear route back to the start.",
+          },
+        ],
+      },
+      {
+        id: "design-decision",
+        title: "Design Decision — Teaching Consistency Through System Foundations",
+        body: "Before learners open a single app screen, they build the parts that make screens agree with each other. The five boards in this stage move from the most basic choice to the most composed: type, color, icons, buttons, then the remaining form and navigation components. Each board names its rules — a 12-level type scale, color ramps with numbered steps and hex values, button widths and styles, input and error variants — so learners can point to a rule instead of guessing what 'consistent' means. Reuse is the theme: the same button matrix and input states return in every later screen.",
+        images: [
+          {
+            src: "/Food app/1. Typography.svg",
+            label: "Typography — Poppins Type Scale",
+            caption:
+              "Typography board built on Poppins, with Display xl, Display lg, h1–h5, Body text 1–4 and Micro. Each level lists font size, line height and tracking, and is shown in Regular, Medium, Semi-Bold and Bold.",
+          },
+          {
+            src: "/Food app/2. Colors.svg",
+            label: "Colors — Five Ramps, 11 Steps Each",
+            caption:
+              "Color board with Primary, Gray, Warning, Danger and Success ramps from 50 to 950, each swatch labelled with its step and hex value. Learners pick a role and a step instead of inventing a new color for each screen.",
+          },
+          {
+            src: "/Food app/3. Icons.svg",
+            label: "Icons — Bold, Outline & Social Sets",
+            caption:
+              "Icon board split into Bold Icons, Outline Icons and Social Media Icons (Google, Facebook, Apple). Marks are grouped by use so learners know which style belongs in navigation, actions and sign-in buttons.",
+          },
+          {
+            src: "/Food app/4. Button Components.svg",
+            label: "Button Components — Variant Matrix & Social Buttons",
+            caption:
+              "Button matrix across several widths and filled, outlined and icon-only styles in the core colors, plus the Social Media Buttons list (Register with Email, Google, Apple, Facebook). Learners see that a button is a set of variants, not one drawing.",
+          },
+          {
+            src: "/Food app/5. Other Components.svg",
+            label: "Other Components — Inputs, Navigation & Keyboard",
+            caption:
+              "Remaining components in one board: Input Field and Search Bar with default, focus, filled and error states, Switch, Checkbox, Radio Button, Navbar with active states, Header Page, Keyboard, Status Bar & Home Indicator, and OTP Input Field.",
+          },
+        ],
+      },
+      {
+        id: "final-design",
+        title: "Final Design — Applying the System to Food App Screens",
+        body: "With the foundations in place, the next step turns the rules into real screens. The browsing flow is a good teaching set because it repeats the same patterns: a search bar, food cards with image, name, rating, price and discount, category chips, and a bottom navbar that marks the active tab. Learners see the Typography, Colors, Icons and Other Components boards again in context, and can trace each food card back to the system instead of treating it as a one-off drawing.",
+        images: [
+          {
+            src: "/Food app/Home.svg",
+            label: "Home — Hero, Search & Recommendations",
+            caption:
+              "Home screen with the 'Grab Our Exclusive Food Discounts Now!' hero, search bar, Rice, Snacks, Drinks and More category chips, Recommended For You and Near You rows of food cards, and the bottom navbar with Home active.",
+          },
+          {
+            src: "/Food app/Discover.svg",
+            label: "Discover — Search, Top Rated & Restaurants",
+            caption:
+              "Discover screen with a search field, the 'Order your favorite food!' banner with a discount line, Top Rated Food cards and a Restaurants row, using the same card and navbar patterns as Home.",
+          },
+          {
+            src: "/Food app/Categories.svg",
+            label: "Categories — Rice Listing",
+            caption:
+              "Category listing for Rice: a two-column grid of food cards with placeholder image, name, restaurant, rating, price and discounted price. Learners see how one card variant repeats to build a full screen.",
+          },
+          {
+            src: "/Food app/Favorite.svg",
+            label: "Favorite — Saved Food Grid",
+            caption:
+              "Favorite screen with a search bar and the same food card grid, applied to saved dishes. It shows that a new screen can be assembled from existing components rather than a new layout.",
+          },
+          {
+            src: "/Food app/List Restaurants.svg",
+            label: "Restaurants — Near You & All Restaurants",
+            caption:
+              "Restaurants list with a search bar, horizontal Near You cards with distance and rating, and an All Restaurants list with location, rating and distance. It teaches the difference between browsing by dish and browsing by place.",
+          },
+          {
+            src: "/Food app/Detail Restaurants.svg",
+            label: "Restaurant Detail — Warung Mak Beng Menu",
+            caption:
+              "Restaurant detail screen for Warung Mak Beng with a hero area, category chips (All Menu, Rice, Drinks, Snacks, Bundle), menu rows with Add buttons and a Buy Now action. It shows how a menu lets users add items without leaving the restaurant page.",
+          },
+          {
+            src: "/Food app/Detail Food.svg",
+            label: "Food Detail — Nasi Rames",
+            caption:
+              "Food detail screen for Nasi Rames with a food photo, rating, price, description, quantity stepper and Buy Now button. Learners trace how the quantity control from Other Components becomes a working decision point.",
+          },
+        ],
+      },
+      {
+        id: "outcome",
+        title: "Result — Full Ordering Journey & Final Teaching Output",
+        body: "The last group shows the screens where decisions carry consequences: cart selection, checkout, bottom sheets for address, payment and vouchers, payment success, order tracking and the profile area. These screens are the proof that the earlier rules hold — the same buttons, input states, cards and navbar appear under more pressure, with prices, status timelines and selections. For learners, the set closes the loop between a design system and a working product flow, and gives a realistic reference for how many states one feature carries.",
+        images: [
+          {
+            src: "/Food app/List Cart.svg",
+            label: "My Cart — Item Selection & Quantity",
+            caption:
+              "My Cart screen with checkboxes, quantity steppers, item prices, a Total value and a Checkout button. It shows how selection, price and the main action sit in one place.",
+          },
+          {
+            src: "/Food app/Detail Checkout.svg",
+            label: "Checkout — Address, Offer, Payment & Summary",
+            caption:
+              "Checkout screen with the delivery address card, item list, note field, Use Offer and Payment Method rows, and a price summary ending in $11.25 with a Checkout button. Voucher, address and payment choices appear as rows that open into bottom sheets.",
+          },
+          {
+            src: "/Food app/Bottomsheet Change Address 1.svg",
+            label: "Bottom Sheet — Select Delivery Address",
+            caption:
+              "Select Delivery Address bottom sheet over the dimmed Checkout screen: the current address is marked, other addresses follow with Edit Address, and Add Delivery Address and Confirm Delivery Address close the sheet. It teaches layered decisions that keep the page underneath in view.",
+          },
+          {
+            src: "/Food app/Bottomsheet Payment Method 3.svg",
+            label: "Bottom Sheet — Select Payment Method",
+            caption:
+              "Select Payment Method bottom sheet with CASH, BANK TRANSFER and DEBIT CARD options, the selected method marked with a check, and Add Payment Method and Confirm Payment Method actions.",
+          },
+          {
+            src: "/Food app/Bottomsheet Voucher 2.svg",
+            label: "Bottom Sheet — Use Offer",
+            caption:
+              "Use Offer bottom sheet with a voucher search field, a list of weekendsale25 offers (25% off up to $4, valid until 26 August 2024) and an Apply Offer button. Learners see how repeated list items pair with one clear action.",
+          },
+          {
+            src: "/Food app/Payment Success.svg",
+            label: "Payment Success — Order Confirmation",
+            caption:
+              "Payment Success screen with a check illustration and the message that the order was created and will be prepared soon. It is a plain completion state with no clutter.",
+          },
+          {
+            src: "/Food app/Food Order.svg",
+            label: "Food Order — Order History & Status Badges",
+            caption:
+              "Order list with Date and Status filters, Today sections, status badges (Order is being delivered, Completed), item count, price and a Detail link, plus the bottom navbar with Food Order active.",
+          },
+          {
+            src: "/Food app/Detail Food Order.svg",
+            label: "Detail Food Order — Map, Timeline & Receipt",
+            caption:
+              "Order detail screen with a route map, a four-step status timeline (received and processed, being packed, delivered, received), date, invoice, payment method, driver, delivery address, items and totals. It is the most information-dense screen in the set, built from the same type and spacing system.",
+          },
+          {
+            src: "/Food app/Profile.svg",
+            label: "Profile — Account Menu",
+            caption:
+              "Profile screen with the user name and email, a menu of Notifications, Edit Profile, Payment, Settings, Help Center, Privacy Policy and Logout rows, and the bottom navbar with Profile active.",
+          },
+          {
+            src: "/Food app/Edit Profile.svg",
+            label: "Edit Profile — Form States",
+            caption:
+              "Edit Profile screen with avatar, Full Name, Email and Phone Number fields, and Save Changes and Cancel buttons. It shows how the input components and button variants combine into a standard form.",
+          },
+        ],
+      },
+      {
+        id: "reflection",
+        title: "Reflection",
+        body: "Teaching design to learners with low design literacy is mostly a job of sequencing. The Food App worked as a case because each layer could be introduced on its own — flow first, then the system pieces, then the screens — and every new layer reused something already learned. Simplifying the lessons did not mean lowering the standard: the screens still include error states, placeholder image frames, bottom sheets and dense order details. What I would improve next is showing the working files behind these boards (Figma components, variants and auto layout) alongside the exports, so learners can see how the system is assembled, not only its result. I would also add exercises that ask learners to extend the app with a new screen using only the existing components, which would test whether the rules are clear enough to apply without help.",
+        images: [],
+      },
+    ],
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {

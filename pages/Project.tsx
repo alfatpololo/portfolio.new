@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FaArrowLeft, FaArrowRight } from "react-icons/fa6";
+import { FaArrowLeft, FaArrowRight, FaFilePdf } from "react-icons/fa6";
 import { projects } from "@/data/projects";
 import Reveal from "@/components/Reveal";
 
@@ -54,46 +54,77 @@ const Projects: React.FC = () => {
   const prev = () => scrollToIndex(Math.max(active - 1, 0));
   const next = () => scrollToIndex(Math.min(active + 1, projects.length - 1));
 
+  const openWorksPdf = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    let lang = "en";
+    try {
+      const saved = window.localStorage.getItem("work-locale");
+      if (saved === "id") lang = "id";
+    } catch {
+      // Ignore storage access errors.
+    }
+    window.open(
+      `/work/print?lang=${lang}&auto=1`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
     <section
       id="work"
       className="scroll-mt-24 max-w-6xl mx-auto px-6 pt-8 pb-20 md:pt-12 md:pb-24"
     >
-      <Reveal className="mb-10 flex items-end justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
-            01 / Selected Work
-          </p>
-          <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
-            Projects I&apos;ve worked on
-          </h2>
-          <p className="mt-4 max-w-xl text-[#c7c7c7] leading-relaxed">
-            Click a card to open the detail page for each project.
-          </p>
-        </div>
+      <Reveal className="mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent mb-4">
+              01 / Selected Work
+            </p>
+            <h2 className="font-heading text-3xl md:text-5xl font-semibold tracking-tight text-white">
+              Projects I&apos;ve worked on
+            </h2>
+            <p className="mt-4 max-w-xl text-[#c7c7c7] leading-relaxed">
+              Click a card to open the detail page for each project.
+            </p>
+          </div>
 
-        {projects.length > 0 && (
-        <div className="hidden sm:flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={prev}
-            disabled={active === 0}
-            aria-label="Previous project"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-line text-white hover:border-accent hover:text-accent disabled:opacity-30 disabled:hover:border-line disabled:hover:text-white transition-colors"
-          >
-            <FaArrowLeft className="w-3.5 h-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            disabled={active === projects.length - 1}
-            aria-label="Next project"
-            className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-line text-white hover:border-accent hover:text-accent disabled:opacity-30 disabled:hover:border-line disabled:hover:text-white transition-colors"
-          >
-            <FaArrowRight className="w-3.5 h-3.5" />
-          </button>
+          {projects.length > 0 && (
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="/work/print?auto=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={openWorksPdf}
+              aria-label="Download all works as a PDF"
+              className="inline-flex items-center gap-2 rounded-pill border border-accent/60 bg-accent/10 px-4 py-2.5 text-xs font-semibold text-white hover:bg-accent hover:text-white transition-colors"
+            >
+              <FaFilePdf className="w-3.5 h-3.5" />
+              Download PDF
+            </a>
+            <div className="hidden sm:flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prev}
+                disabled={active === 0}
+                aria-label="Previous project"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-line text-white hover:border-accent hover:text-accent disabled:opacity-30 disabled:hover:border-line disabled:hover:text-white transition-colors"
+              >
+                <FaArrowLeft className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={next}
+                disabled={active === projects.length - 1}
+                aria-label="Next project"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-full border border-line text-white hover:border-accent hover:text-accent disabled:opacity-30 disabled:hover:border-line disabled:hover:text-white transition-colors"
+              >
+                <FaArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+          )}
         </div>
-        )}
       </Reveal>
 
       {projects.length === 0 ? (

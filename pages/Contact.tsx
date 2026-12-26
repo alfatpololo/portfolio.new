@@ -5,7 +5,7 @@ import { FaEnvelope, FaFileAlt, FaLinkedin } from "react-icons/fa";
 const links = [
   {
     label: "Download CV",
-    href: "/cv-muhammad-alfath-aditya.pdf",
+    href: "/CV%20ATS%20Alfath.pdf",
     icon: FaFileAlt,
     download: true,
   },

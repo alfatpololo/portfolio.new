@@ -8,6 +8,7 @@ import {
   FaChevronLeft,
   FaChevronRight,
   FaExpand,
+  FaFilePdf,
   FaXmark,
 } from "react-icons/fa6";
 import MainLayout from "@/components/MainLayout";
@@ -72,6 +73,8 @@ interface UiCopy {
   language: string;
   readInEnglish: string;
   readInIndonesian: string;
+  downloadPdf: string;
+  downloadPdfAria: string;
 }
 
 const COPY: Record<Locale, UiCopy> = {
@@ -113,6 +116,8 @@ const COPY: Record<Locale, UiCopy> = {
     language: "Language",
     readInEnglish: "Read in English",
     readInIndonesian: "Baca dalam Bahasa Indonesia",
+    downloadPdf: "Download PDF",
+    downloadPdfAria: "Download this case study as a PDF",
   },
   id: {
     back: "Kembali ke work",
@@ -152,6 +157,8 @@ const COPY: Record<Locale, UiCopy> = {
     language: "Bahasa",
     readInEnglish: "Read in English",
     readInIndonesian: "Baca dalam Bahasa Indonesia",
+    downloadPdf: "Unduh PDF",
+    downloadPdfAria: "Unduh studi kasus ini dalam format PDF",
   },
 };
 
@@ -572,38 +579,53 @@ const WorkDetail: React.FC<WorkDetailProps> = ({ project, nextProject }) => {
               {copy.back}
             </Link>
 
-            {/* Language switch */}
-            <div
-              role="group"
-              aria-label={copy.language}
-              className="inline-flex shrink-0 items-center rounded-pill border border-line bg-surface p-1"
-            >
-              <button
-                type="button"
-                onClick={() => changeLocale("en")}
-                aria-pressed={locale === "en"}
-                aria-label={copy.readInEnglish}
-                className={`rounded-pill px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
-                  locale === "en"
-                    ? "bg-accent text-white"
-                    : "text-muted hover:text-white"
-                }`}
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              <a
+                href={`/work/print?slug=${encodeURIComponent(
+                  project.slug
+                )}&lang=${locale}&auto=1`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={copy.downloadPdfAria}
+                className="inline-flex items-center gap-2 rounded-pill border border-accent/60 bg-accent/10 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:bg-accent hover:text-white transition-colors"
               >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => changeLocale("id")}
-                aria-pressed={locale === "id"}
-                aria-label={copy.readInIndonesian}
-                className={`rounded-pill px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
-                  locale === "id"
-                    ? "bg-accent text-white"
-                    : "text-muted hover:text-white"
-                }`}
+                <FaFilePdf className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">{copy.downloadPdf}</span>
+              </a>
+
+              {/* Language switch */}
+              <div
+                role="group"
+                aria-label={copy.language}
+                className="inline-flex shrink-0 items-center rounded-pill border border-line bg-surface p-1"
               >
-                ID
-              </button>
+                <button
+                  type="button"
+                  onClick={() => changeLocale("en")}
+                  aria-pressed={locale === "en"}
+                  aria-label={copy.readInEnglish}
+                  className={`rounded-pill px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    locale === "en"
+                      ? "bg-accent text-white"
+                      : "text-muted hover:text-white"
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeLocale("id")}
+                  aria-pressed={locale === "id"}
+                  aria-label={copy.readInIndonesian}
+                  className={`rounded-pill px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                    locale === "id"
+                      ? "bg-accent text-white"
+                      : "text-muted hover:text-white"
+                  }`}
+                >
+                  ID
+                </button>
+              </div>
             </div>
           </div>
 

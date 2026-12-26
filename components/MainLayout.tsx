@@ -15,7 +15,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       <main>{children}</main>
       <div className="fixed bottom-5 right-5 md:bottom-7 md:right-7 z-50 flex items-center gap-2.5 md:gap-3">
         <a
-          href="/cv-muhammad-alfath-aditya.pdf"
+          href="/CV%20ATS%20Alfath.pdf"
           download
           aria-label="Download CV"
           className="inline-flex items-center gap-2 rounded-pill border border-line bg-[#101012]/85 backdrop-blur-md text-white text-sm font-semibold px-4 py-3 shadow-lg hover:border-accent hover:text-accent transition-colors"
